@@ -26,7 +26,7 @@ Reference: http://www.rabbitmq.com/download.html
 
  `/sbin/service rabbitmq-server start/stop/restart/status..etc`
 
-### Install mod_wsgi of apache
+### Install mod_wsgi module for Apache HTTP Server
 * Make sure Apache HTTP Server is installed, and then:
 
  `yum install mod_wsgi`
@@ -76,7 +76,7 @@ Reference: http://www.rabbitmq.com/download.html
 * The processed results will be stored in /path/to/i5k/media/[task_id]/, and the processing log is in /path/to/i5k/rabbitmq/consumer.log
 
 ### Apache Configuration
-* Reference: 
+* Reference: https://docs.djangoproject.com/en/1.6/howto/deployment/wsgi/modwsgi/
 * Create `/etc/httpd/conf.d/i5k.conf` with the following settings: 
 
         # Ensure that Apache listens on port 80
@@ -100,3 +100,9 @@ Reference: http://www.rabbitmq.com/download.html
                 </IfVersion>
             </Directory>
         </VirtualHost>
+
+* To restart Apache HTTP Server by `apachectl restart`, and see if http://localhost:8088/newblast/ shows 
+
+* If errors of "permission denied" or "connection error" show in httpd log, check the following:
+ 1. Make sure Apache can read/write/execute `/path/to/i5k directory`
+ 2. Try to disable SELinux by setting `SELINUX=disabled` in `/etc/sysconfig/selinux`
