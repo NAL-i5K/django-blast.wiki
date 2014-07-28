@@ -94,29 +94,9 @@ Reference: <http://www.rabbitmq.com/download.html>
 
 ### Apache Configuration
 Reference: <https://docs.djangoproject.com/en/1.6/howto/deployment/wsgi/modwsgi/>
-* Create `/etc/httpd/conf.d/i5k.conf` with the following settings: 
+* Replace `/path/to/` with your real path storing the files, and modify the port you want to listen (default 8088) in `i5k.conf`. Then 
 
-        # Ensure that Apache listens on port 80
-        Listen 8088 
-        # Listen for virtual host requests on all IP addresses
-        NameVirtualHost *:8088 
-        WSGISocketPrefix /var/run/wsgi
-        <VirtualHost *:8088>
-            WSGIDaemonProcess i5k python-path=/path/to/i5k:/usr/lib/python2.6/site-packages
-            WSGIProcessGroup i5k
-            WSGIScriptAlias / /path/to/i5k/i5k/wsgi.py
-            Alias /static/ /path/to/i5k/static/
-            Alias /media/ /path/to/i5k/media/
-            <Directory /path/to/i5k>
-                <IfVersion < 2.3 >
-                    Order allow,deny
-                    Allow from all
-                </IfVersion>
-                <IfVersion >= 2.3>
-                    Require all granted
-                </IfVersion>
-            </Directory>
-        </VirtualHost>
+ `cp /path/to/i5k/i5k.conf /etc/httpd/conf.d/` 
 
 * To restart Apache HTTP Server by `apachectl restart`, and see if <http://localhost:8088/newblast/> shows 
 
