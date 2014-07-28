@@ -1,3 +1,4 @@
+## Package Installation
 ### Install RabbitMQ Server
 Reference: http://www.rabbitmq.com/download.html
 * Install EPEL package:
@@ -55,3 +56,7 @@ Reference: http://www.rabbitmq.com/download.html
 
  `pip install pika poster pytz requests psycopg2`
 
+## Application Deployment
+* Create a directory named i5k, and put all files into it.
+* `cd /path/to/i5k`, make sure the permission of `db.sqlite3` is 766
+* `python manage.py runserver`, and see if http://localhost:8000/newblast/ shows
