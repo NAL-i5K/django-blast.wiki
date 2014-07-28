@@ -1,6 +1,17 @@
+* [Package Installation] (/hotdogee/django-blast/wiki/Installation-Guide#package-installation)
+ * [Install RabbitMQ Server] (/hotdogee/django-blast/wiki/Installation-Guide#install-rabbitmq-server)
+ * [Install mod_wsgi module for Apache HTTP Server] (/hotdogee/django-blast/wiki/Installation-Guide#install-mod_wsgi-module-for-apache-http-server)
+ * [Install Django] (/hotdogee/django-blast/wiki/Installation-Guide#install-django)
+* [Application Deployment] (/hotdogee/django-blast/wiki/Installation-Guide#application-deployment)
+ * [Copy Files and Run] (/hotdogee/django-blast/wiki/Installation-Guide#copy-files-and-run)
+ * [Enable the Dequeuing Process] (/hotdogee/django-blast/wiki/Installation-Guide#enable-the-dequeuing-process)
+ * [Apache Configuration] (/hotdogee/django-blast/wiki/Installation-Guide#apache-configuration)
+
+***
+
 ## Package Installation
 ### Install RabbitMQ Server
-Reference: [http://www.rabbitmq.com/download.html](http://www.rabbitmq.com/download.html)
+Reference: <http://www.rabbitmq.com/download.html>
 * Install EPEL package:
 
  `rpm -Uvh  http://download.fedoraproject.org/pub/epel/6/i386/epel-release-6-8.noarch.rpm`
@@ -60,7 +71,7 @@ Reference: [http://www.rabbitmq.com/download.html](http://www.rabbitmq.com/downl
 ### Copy Files and Run
 * Create a directory named i5k, and put all files into it.
 * `cd /path/to/i5k`, make sure the permission of `db.sqlite3` is 666
-* `python manage.py runserver`, and see if [http://localhost:8000/newblast/](http://localhost:8000/newblast/) shows   
+* `python manage.py runserver`, and see if <http://localhost:8000/newblast/> shows   
 (ATTENTION: The blast queries made in this page won't be processed until the dequeuing process is enabled.)
 
 ### Enable the Dequeuing Process
@@ -76,7 +87,7 @@ Reference: [http://www.rabbitmq.com/download.html](http://www.rabbitmq.com/downl
 * The processed results will be stored in `/path/to/i5k/media/[task_id]/`, and the processing log is in `/path/to/i5k/rabbitmq/consumer.log`
 
 ### Apache Configuration
-* Reference: [https://docs.djangoproject.com/en/1.6/howto/deployment/wsgi/modwsgi/](https://docs.djangoproject.com/en/1.6/howto/deployment/wsgi/modwsgi/)
+* Reference: <https://docs.djangoproject.com/en/1.6/howto/deployment/wsgi/modwsgi/>
 * Create `/etc/httpd/conf.d/i5k.conf` with the following settings: 
 
         # Ensure that Apache listens on port 80
@@ -101,8 +112,8 @@ Reference: [http://www.rabbitmq.com/download.html](http://www.rabbitmq.com/downl
             </Directory>
         </VirtualHost>
 
-* To restart Apache HTTP Server by `apachectl restart`, and see if [http://localhost:8088/newblast/](http://localhost:8088/newblast/) shows 
+* To restart Apache HTTP Server by `apachectl restart`, and see if <http://localhost:8088/newblast/> shows 
 
-* If errors of "permission denied" or "connection error" show in httpd log, check the following:
+* If errors of "permission denied" or "connection error" show in httpd log, check the following: 
  1. Make sure Apache can read/write/execute `/path/to/i5k directory`
  2. Try to disable SELinux by setting `SELINUX=disabled` in `/etc/sysconfig/selinux`
