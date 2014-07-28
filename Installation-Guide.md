@@ -1,6 +1,6 @@
 ## Package Installation
 ### Install RabbitMQ Server
-Reference: http://www.rabbitmq.com/download.html
+Reference: [http://www.rabbitmq.com/download.html](http://www.rabbitmq.com/download.html)
 * Install EPEL package:
 
  `rpm -Uvh  http://download.fedoraproject.org/pub/epel/6/i386/epel-release-6-8.noarch.rpm`
@@ -60,7 +60,7 @@ Reference: http://www.rabbitmq.com/download.html
 ### Copy Files and Run
 * Create a directory named i5k, and put all files into it.
 * `cd /path/to/i5k`, make sure the permission of `db.sqlite3` is 666
-* `python manage.py runserver`, and see if http://localhost:8000/newblast/ shows   
+* `python manage.py runserver`, and see if [http://localhost:8000/newblast/](http://localhost:8000/newblast/) shows   
 (ATTENTION: The blast queries made in this page won't be processed until the dequeuing process is enabled.)
 
 ### Enable the Dequeuing Process
@@ -73,10 +73,10 @@ Reference: http://www.rabbitmq.com/download.html
 
  `cp /path/to/i5k/rabbitmq/clear_files.sh /etc/cron.daily/`
 
-* The processed results will be stored in /path/to/i5k/media/[task_id]/, and the processing log is in /path/to/i5k/rabbitmq/consumer.log
+* The processed results will be stored in `/path/to/i5k/media/[task_id]/`, and the processing log is in `/path/to/i5k/rabbitmq/consumer.log`
 
 ### Apache Configuration
-* Reference: https://docs.djangoproject.com/en/1.6/howto/deployment/wsgi/modwsgi/
+* Reference: [https://docs.djangoproject.com/en/1.6/howto/deployment/wsgi/modwsgi/](https://docs.djangoproject.com/en/1.6/howto/deployment/wsgi/modwsgi/)
 * Create `/etc/httpd/conf.d/i5k.conf` with the following settings: 
 
         # Ensure that Apache listens on port 80
@@ -101,7 +101,7 @@ Reference: http://www.rabbitmq.com/download.html
             </Directory>
         </VirtualHost>
 
-* To restart Apache HTTP Server by `apachectl restart`, and see if http://localhost:8088/newblast/ shows 
+* To restart Apache HTTP Server by `apachectl restart`, and see if [http://localhost:8088/newblast/](http://localhost:8088/newblast/) shows 
 
 * If errors of "permission denied" or "connection error" show in httpd log, check the following:
  1. Make sure Apache can read/write/execute `/path/to/i5k directory`
