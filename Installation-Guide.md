@@ -50,8 +50,9 @@ Reference: <http://www.rabbitmq.com/download.html>
 
  `httpd -M | grep "wsgi"`
 
-### Install Django
-* Install pip:
+### Install Django   
+Reference: <https://docs.djangoproject.com/en/1.6/intro/install/>
+* Make sure python is installed. To install pip:
 
  `yum install python-pip`
 
