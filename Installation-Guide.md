@@ -75,8 +75,14 @@ Reference: <http://www.rabbitmq.com/download.html>
 **(ATTENTION: The blast queries made in this page won't be processed until the dequeuing process is enabled.)**
 
 ### Enable the Dequeuing Process
+* Before running the dequeuing process, set environment variable BLASTDB to the location of your BLAST db files by `export BLASTDB="/path/to/blastdb/"`. Also, modify `/path/to/i5k/i5k-db.sh` with:
 
-* `cd /path/to/i5k/rabbitmq`   
+ `export BLASTDB="/path/to/blastdb/"`, and then   
+ `cp /path/to/i5k/i5k-db.sh /etc/profile.d/`
+
+* Run the dequeuing process by: 
+
+ `cd /path/to/i5k/rabbitmq`   
  `python consumer.py &` (by default it invokes 3 dequeuing threads)   
  (**To start the dequeuing process when system boots, add these 2 lines to /etc/rc.d/rc.local**)
 
