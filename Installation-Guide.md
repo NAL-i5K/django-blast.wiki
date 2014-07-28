@@ -64,4 +64,10 @@ Reference: http://www.rabbitmq.com/download.html
 (ATTENTION: The blast queries made in this page won't be processed until the queuing mechanism is enabled.)
 
 ### Enable Queuing Mechanism:
+* To put the dequeuing process in startup process, add these lines to /etc/rc.d/rc.local:
+
+'cd /usr/local/i5k/rabbitmq'
+'python /path/to/i5k/rabbitmq/consumer.py &' (by default it invokes 3 dequeuing threads)
+
+* The processed results will be stored in /path/to/i5k/media/[task_id]/, and the processing log is in /path/to/i5k/rabbitmq/consumer.log
 
