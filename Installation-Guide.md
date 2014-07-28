@@ -50,7 +50,7 @@ Reference: http://www.rabbitmq.com/download.html
 
 * To test if Django is installed, run the following to show it's version:
 
- 'python -c "import django; print(django.get_version())"'
+ `python -c "import django; print(django.get_version())"`
 
 * Install necessary packages:
 
@@ -64,12 +64,15 @@ Reference: http://www.rabbitmq.com/download.html
 (ATTENTION: The blast queries made in this page won't be processed until the dequeuing process is enabled.)
 
 ### Enable the Dequeuing Process:  
+
 * `cd /path/to/i5k/rabbitmq`   
- `python consumer.py &` (by default it invokes 3 dequeuing threads)
+ `python consumer.py &` (by default it invokes 3 dequeuing threads)   
+ (**To start the dequeuing process when system boots, add these 2 lines to /etc/rc.d/rc.local**)
 
-* To put the dequeuing process in startup process, add these lines to /etc/rc.d/rc.local:
+* To clear expired query results periodically, run: 
 
- 
+ `cp /path/to/i5k/rabbitmq/clear_files.sh /etc/cron.daily/`
+
 * The processed results will be stored in /path/to/i5k/media/[task_id]/, and the processing log is in /path/to/i5k/rabbitmq/consumer.log
 
 ### Apache Configuration:
