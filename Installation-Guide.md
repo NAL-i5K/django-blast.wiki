@@ -1,6 +1,6 @@
 ### Install RabbitMQ Server
 Reference: http://www.rabbitmq.com/download.html
-* Install EPEL Package:
+* Install EPEL package:
 
  `rpm -Uvh  http://download.fedoraproject.org/pub/epel/6/i386/epel-release-6-8.noarch.rpm`
 
@@ -8,10 +8,13 @@ Reference: http://www.rabbitmq.com/download.html
 
  `yum install erlang`
 
-* Install rabbittmq server:
+* Install RabbittMQ server:
+
+ `yum install rabbitmq-server`
+   
+ or for the latest version,
 
  `rpm --import http://www.rabbitmq.com/rabbitmq-signing-key-public.asc`   
- `yum install rabbitmq-server`, or for the latest version,   
  `yum install http://www.rabbitmq.com/releases/rabbitmq-server/v3.3.4/rabbitmq-server-3.3.4-1.noarch.rpm`
 
 * To start the daemon by default when system boots, as an administrator run:
@@ -22,8 +25,33 @@ Reference: http://www.rabbitmq.com/download.html
 
  `/sbin/service rabbitmq-server start/stop/restart/status..etc`
 
+### Install mod_wsgi of apache:
+* Make sure Apache HTTP Server is installed, and then:
 
-##d* d
+ `yum install mod_wsgi`
 
-## Rabbitmq 
-### Server
+* To restart Apache HTTP Server:
+
+ `apachectl restart`
+
+* To verify if the module is loaded, run:
+
+ `httpd -M | grep "wsgi"`
+
+### Install Django
+* Install pip:
+
+ `yum install python-pip`
+
+* Install Django:
+
+ `pip install Django`
+
+* To test if Django is installed, run the following to show it's version:
+
+ 'python -c "import django; print(django.get_version())"'
+
+* Install necessary packages:
+
+ `pip install pika poster pytz requests psycopg2`
+
