@@ -93,7 +93,7 @@ Reference: <http://www.rabbitmq.com/download.html>
 * The processed results will be stored in `/path/to/i5k/media/[task_id]/`, and the processing log is in `/path/to/i5k/rabbitmq/consumer.log`
 
 ### Apache Configuration
-* Reference: <https://docs.djangoproject.com/en/1.6/howto/deployment/wsgi/modwsgi/>
+Reference: <https://docs.djangoproject.com/en/1.6/howto/deployment/wsgi/modwsgi/>
 * Create `/etc/httpd/conf.d/i5k.conf` with the following settings: 
 
         # Ensure that Apache listens on port 80
