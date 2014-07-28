@@ -61,13 +61,15 @@ Reference: http://www.rabbitmq.com/download.html
 * Create a directory named i5k, and put all files into it.
 * `cd /path/to/i5k`, make sure the permission of `db.sqlite3` is 666
 * `python manage.py runserver`, and see if http://localhost:8000/newblast/ shows   
-(ATTENTION: The blast queries made in this page won't be processed until the queuing mechanism is enabled.)
+(ATTENTION: The blast queries made in this page won't be processed until the dequeuing process is enabled.)
 
-### Enable Queuing Mechanism:
+### Enable the Dequeuing Process:  
+* `cd /path/to/i5k/rabbitmq`   
+ `python consumer.py &` (by default it invokes 3 dequeuing threads)
+
 * To put the dequeuing process in startup process, add these lines to /etc/rc.d/rc.local:
 
-'cd /usr/local/i5k/rabbitmq'
-'python /path/to/i5k/rabbitmq/consumer.py &' (by default it invokes 3 dequeuing threads)
-
+ 
 * The processed results will be stored in /path/to/i5k/media/[task_id]/, and the processing log is in /path/to/i5k/rabbitmq/consumer.log
 
+### Apache Configuration:
