@@ -26,7 +26,7 @@ Reference: http://www.rabbitmq.com/download.html
 
  `/sbin/service rabbitmq-server start/stop/restart/status..etc`
 
-### Install mod_wsgi of apache:
+### Install mod_wsgi of apache
 * Make sure Apache HTTP Server is installed, and then:
 
  `yum install mod_wsgi`
@@ -63,7 +63,7 @@ Reference: http://www.rabbitmq.com/download.html
 * `python manage.py runserver`, and see if http://localhost:8000/newblast/ shows   
 (ATTENTION: The blast queries made in this page won't be processed until the dequeuing process is enabled.)
 
-### Enable the Dequeuing Process:  
+### Enable the Dequeuing Process
 
 * `cd /path/to/i5k/rabbitmq`   
  `python consumer.py &` (by default it invokes 3 dequeuing threads)   
@@ -75,4 +75,28 @@ Reference: http://www.rabbitmq.com/download.html
 
 * The processed results will be stored in /path/to/i5k/media/[task_id]/, and the processing log is in /path/to/i5k/rabbitmq/consumer.log
 
-### Apache Configuration:
+### Apache Configuration
+* Reference: 
+* Create `/etc/httpd/conf.d/i5k.conf` with the following settings: 
+
+        # Ensure that Apache listens on port 80
+        Listen 8088 
+        # Listen for virtual host requests on all IP addresses
+        NameVirtualHost *:8088 
+        WSGISocketPrefix /var/run/wsgi
+        <VirtualHost *:8088>
+            WSGIDaemonProcess i5k python-path=/path/to/i5k:/usr/lib/python2.6/site-packages
+            WSGIProcessGroup i5k
+            WSGIScriptAlias / /path/to/i5k/i5k/wsgi.py
+            Alias /static/ /path/to/i5k/static/
+            Alias /media/ /path/to/i5k/media/
+            <Directory /path/to/i5k>
+                <IfVersion < 2.3 >
+                    Order allow,deny
+                    Allow from all
+                </IfVersion>
+                <IfVersion >= 2.3>
+                    Require all granted
+                </IfVersion>
+            </Directory>
+        </VirtualHost>
