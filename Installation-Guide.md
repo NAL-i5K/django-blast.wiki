@@ -52,7 +52,7 @@ Reference: <http://www.rabbitmq.com/download.html>
 
 ### Install python packages:
 Reference: <https://docs.djangoproject.com/en/1.6/intro/install/>
-* Make sure python is installed. To install pip:
+* Make sure python is installed and install pip:
 
  `yum install python-pip`
 
