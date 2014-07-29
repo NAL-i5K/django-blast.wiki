@@ -70,7 +70,7 @@ Reference: <https://docs.djangoproject.com/en/1.6/intro/install/>
 
 ## Application Deployment
 ### Copy Files and Run
-* Create a directory named i5k, and put all files into it.
+* Create a directory named i5k, and put all files under django-blast/ into it.
 * `cd /path/to/i5k`, make sure the permission of `db.sqlite3` is 666
 * `python manage.py runserver`, and see if <http://localhost:8000/newblast/> shows   
 **(ATTENTION: The blast queries made in this page won't be processed until the dequeuing process is enabled.)**
