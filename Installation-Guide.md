@@ -66,7 +66,7 @@ Reference: <https://docs.djangoproject.com/en/1.6/intro/install/>
 
 * Install necessary packages:
 
- `pip install pika poster pytz requests psycopg2`
+ `pip install pika poster pytz requests`
 
 ## Application Deployment
 ### Copy Files and Run
