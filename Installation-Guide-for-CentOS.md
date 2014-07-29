@@ -74,7 +74,7 @@ Reference: <https://docs.djangoproject.com/en/1.6/intro/install/>
 ### Copy Files and Run
 * Create a directory named i5k, and put all files under django-blast/ into it.
 * `cd /path/to/i5k`, make sure the permission of `db.sqlite3` is 666
-* `python manage.py runserver`, and see if <http://localhost:8000/newblast/> shows   
+* `python manage.py runserver`, and see if <http://localhost:8000/blast/> shows   
 **(ATTENTION: The blast queries made in this page won't be processed until the dequeuing process is enabled.)**
 
 ### Enable the Dequeuing Process
@@ -101,7 +101,7 @@ Reference: <https://docs.djangoproject.com/en/1.6/howto/deployment/wsgi/modwsgi/
 
  `cp /path/to/i5k/i5k.conf /etc/httpd/conf.d/` 
 
-* To restart Apache HTTP Server by `apachectl restart`, and see if <http://localhost:8088/newblast/> shows 
+* To restart Apache HTTP Server by `apachectl restart`, and see if <http://localhost:8088/blast/> shows 
 
 * If errors of "permission denied" or "connection error" show in httpd log, check the following: 
  1. Make sure Apache can read/write/execute `/path/to/i5k` and `/path/to/i5k/media`
