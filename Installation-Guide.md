@@ -87,7 +87,7 @@ Reference: <https://docs.djangoproject.com/en/1.6/intro/install/>
  `python consumer.py &` (by default it invokes 3 dequeuing threads)   
  (**To start the dequeuing process when system boots, add these 2 lines to /etc/rc.d/rc.local**)
 
-* To clear expired query results periodically, run: 
+* To clear expired query results periodically, modify path in `/path/to/i5k/rabbitmq/clear_files.sh` and run: 
 
  `cp /path/to/i5k/rabbitmq/clear_files.sh /etc/cron.daily/`
 
