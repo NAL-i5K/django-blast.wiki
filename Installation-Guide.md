@@ -102,5 +102,5 @@ Reference: <https://docs.djangoproject.com/en/1.6/howto/deployment/wsgi/modwsgi/
 * To restart Apache HTTP Server by `apachectl restart`, and see if <http://localhost:8088/newblast/> shows 
 
 * If errors of "permission denied" or "connection error" show in httpd log, check the following: 
- 1. Make sure Apache can read/write/execute `/path/to/i5k directory`
+ 1. Make sure Apache can read/write/execute `/path/to/i5k` and `/path/to/i5k/media`
  2. Try to disable SELinux by setting `SELINUX=disabled` in `/etc/sysconfig/selinux`
