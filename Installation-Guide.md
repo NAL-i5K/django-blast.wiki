@@ -95,7 +95,7 @@ Reference: <https://docs.djangoproject.com/en/1.6/intro/install/>
 
 ### Apache Configuration
 Reference: <https://docs.djangoproject.com/en/1.6/howto/deployment/wsgi/modwsgi/>
-* Replace `/path/to/` with your real path storing the files, and modify the port you want to listen (default 8088) in `i5k.conf`. Then 
+* Replace `/path/to/` with your real path storing the files, and modify the port you want to listen (default 8088) and python version (default 2.6) in `i5k.conf`. Then 
 
  `cp /path/to/i5k/i5k.conf /etc/httpd/conf.d/` 
 
