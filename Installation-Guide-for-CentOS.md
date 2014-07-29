@@ -1,13 +1,13 @@
 (Tested in CentOS 6.5)
 
-* [Package Installation] (/hotdogee/django-blast/wiki/Installation-Guide#package-installation)
- * [Install RabbitMQ Server] (/hotdogee/django-blast/wiki/Installation-Guide#install-rabbitmq-server)
- * [Install mod_wsgi module for Apache HTTP Server] (/hotdogee/django-blast/wiki/Installation-Guide#install-mod_wsgi-module-for-apache-http-server)
- * [Install Django] (/hotdogee/django-blast/wiki/Installation-Guide#install-django)
-* [Application Deployment] (/hotdogee/django-blast/wiki/Installation-Guide#application-deployment)
- * [Copy Files and Run] (/hotdogee/django-blast/wiki/Installation-Guide#copy-files-and-run)
- * [Enable the Dequeuing Process] (/hotdogee/django-blast/wiki/Installation-Guide#enable-the-dequeuing-process)
- * [Apache Configuration] (/hotdogee/django-blast/wiki/Installation-Guide#apache-configuration)
+* [Package Installation] (/hotdogee/django-blast/wiki/Installation-Guide-for-CentOS#package-installation)
+ * [Install RabbitMQ Server] (/hotdogee/django-blast/wiki/Installation-Guide-for-CentOS#install-rabbitmq-server)
+ * [Install mod_wsgi module for Apache HTTP Server] (/hotdogee/django-blast/wiki/Installation-Guide-for-CentOS#install-mod_wsgi-module-for-apache-http-server)
+ * [Install Django] (/hotdogee/django-blast/wiki/Installation-Guide-for-CentOS#install-django)
+* [Application Deployment] (/hotdogee/django-blast/wiki/Installation-Guide-for-CentOS#application-deployment)
+ * [Copy Files and Run] (/hotdogee/django-blast/wiki/Installation-Guide-for-CentOS#copy-files-and-run)
+ * [Enable the Dequeuing Process] (/hotdogee/django-blast/wiki/Installation-Guide-for-CentOS#enable-the-dequeuing-process)
+ * [Apache Configuration] (/hotdogee/django-blast/wiki/Installation-Guide-for-CentOS#apache-configuration)
 
 ***
 
