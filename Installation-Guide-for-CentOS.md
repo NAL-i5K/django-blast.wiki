@@ -1,3 +1,5 @@
+(Tested in CentOS 6.5)
+
 * [Package Installation] (/hotdogee/django-blast/wiki/Installation-Guide#package-installation)
  * [Install RabbitMQ Server] (/hotdogee/django-blast/wiki/Installation-Guide#install-rabbitmq-server)
  * [Install mod_wsgi module for Apache HTTP Server] (/hotdogee/django-blast/wiki/Installation-Guide#install-mod_wsgi-module-for-apache-http-server)
