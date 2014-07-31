@@ -68,7 +68,7 @@ Reference: <https://docs.djangoproject.com/en/1.6/intro/install/>
 
 * Install necessary packages:
 
- `pip install pika poster pytz celery`
+ `pip install pika poster pytz celery django-suit`
 
 ## Application Deployment
 ### Copy Files and Run
@@ -78,6 +78,8 @@ Reference: <https://docs.djangoproject.com/en/1.6/intro/install/>
 **(ATTENTION: The blast queries made in this page won't be processed until the dequeuing process is enabled.)**
 
 ### Enable the Dequeuing Process
+ Reference: <http://docs.celeryproject.org/en/latest/tutorials/daemonizing.html>
+
 * Set environment variable and project path in Celery daemon files
 
  In `/path/to/i5k/celeryd`, modify `export BLASTDB="/path/to/blastdb/"` with your BLAST DB file path.  
