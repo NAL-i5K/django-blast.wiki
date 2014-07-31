@@ -3,7 +3,7 @@
 * [Package Installation] (/hotdogee/django-blast/wiki/Installation-Guide-for-CentOS#package-installation)
  * [Install RabbitMQ Server] (/hotdogee/django-blast/wiki/Installation-Guide-for-CentOS#install-rabbitmq-server)
  * [Install mod_wsgi module for Apache HTTP Server] (/hotdogee/django-blast/wiki/Installation-Guide-for-CentOS#install-mod_wsgi-module-for-apache-http-server)
- * [Install Django] (/hotdogee/django-blast/wiki/Installation-Guide-for-CentOS#install-django)
+ * [Install python packages] (/hotdogee/django-blast/wiki/Installation-Guide-for-CentOS#install-python-packages)
 * [Application Deployment] (/hotdogee/django-blast/wiki/Installation-Guide-for-CentOS#application-deployment)
  * [Copy Files and Run] (/hotdogee/django-blast/wiki/Installation-Guide-for-CentOS#copy-files-and-run)
  * [Enable the Dequeuing Process] (/hotdogee/django-blast/wiki/Installation-Guide-for-CentOS#enable-the-dequeuing-process)
@@ -68,7 +68,7 @@ Reference: <https://docs.djangoproject.com/en/1.6/intro/install/>
 
 * Install necessary packages:
 
- `pip install pika poster pytz requests`
+ `pip install pika poster pytz celery`
 
 ## Application Deployment
 ### Copy Files and Run
@@ -78,22 +78,26 @@ Reference: <https://docs.djangoproject.com/en/1.6/intro/install/>
 **(ATTENTION: The blast queries made in this page won't be processed until the dequeuing process is enabled.)**
 
 ### Enable the Dequeuing Process
-* Before running the dequeuing process, set environment variable BLASTDB to the location of your BLAST db files by `export BLASTDB="/path/to/blastdb/"`. Also, modify `/path/to/i5k/i5k-db.sh` with:
+* Set environment variable and project path in Celery daemon files
 
- `export BLASTDB="/path/to/blastdb/"`, and then   
- `cp /path/to/i5k/i5k-db.sh /etc/profile.d/`
+ In `/path/to/i5k/celeryd`, modify `export BLASTDB="/path/to/blastdb/"` with your BLAST DB file path.  
+ In `/path/to/i5k/celeryd.sysconfig`, modify `CELERYD_CHDIR="/path/to/i5k"` with correct project path. Then
+
+ `cp /path/to/i5k/celeryd /etc/init.d/`  
+ `cp /path/to/i5k/celeryd.sysconfig /etc/sysconfig/celeryd`
 
 * Run the dequeuing process by: 
 
- `cd /path/to/i5k/rabbitmq`   
- `python consumer.py &` (by default it invokes 3 dequeuing threads)   
- (**To start the dequeuing process when system boots, add these 2 lines to /etc/rc.d/rc.local**)
+ `/etc/init.d/celeryd start`
+ (usage: /etc/init.d/celeryd {start|stop|restart|status})
+ 
+ **To start the dequeuing process when system boots, you may want to add celeryd in chkconfig by `chkconfig --add celeryd`**
 
-* To clear expired query results periodically, modify path in `/path/to/i5k/rabbitmq/clear_files.sh` and run: 
+* To clear expired query results periodically, in `/path/to/i5k/clear_files.sh`, modify `find /path/to/i5k/media/` with correct project path. and run: 
 
- `cp /path/to/i5k/rabbitmq/clear_files.sh /etc/cron.daily/`
+ `cp /path/to/i5k/clear_files.sh /etc/cron.daily/`
 
-* The processed results will be stored in `/path/to/i5k/media/[task_id]/`, and the processing log is in `/path/to/i5k/rabbitmq/consumer.log`
+* The BLAST query results will be stored in `/path/to/i5k/media/[task_id]/`
 
 ### Apache Configuration
 Reference: <https://docs.djangoproject.com/en/1.6/howto/deployment/wsgi/modwsgi/>
