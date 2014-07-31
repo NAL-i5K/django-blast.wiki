@@ -24,5 +24,6 @@
 * Expiration of query results  
  Results of each query may be saved for 7 days, within the duration the results can be revisited by connecting to it's URL.  
 * Copy, print or save results in different format  
- Buttons at bottom-left let user copy or print the result table, or save result in different format
+ Buttons at bottom-left let user copy or print the result table, or save result in different format  
+ 
 
