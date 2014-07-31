@@ -68,7 +68,7 @@ Reference: <https://docs.djangoproject.com/en/1.6/intro/install/>
 
 * Install necessary packages:
 
- `pip install pika poster pytz celery django-suit`
+ `pip install -r requirements.txt --no-index`
 
 ## Application Deployment
 ### Copy Files and Run
