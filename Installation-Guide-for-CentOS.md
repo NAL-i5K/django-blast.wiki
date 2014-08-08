@@ -41,7 +41,7 @@ Reference: <http://toomuchdata.com/2014/02/16/how-to-install-python-on-centos/>
 
 * Add `/usr/local/lib` in `/etc/ld.so.conf`, and run `ldconfig`
  
-* Install python 2.7.8 from source:
+* Install python 2.7.8 from source:        
  `wget http://www.python.org/ftp/python/2.7.8/Python-2.7.8.tar.xz`    
  `xz -d Python-2.7.8.tar.xz`    
  `tar -xvf Python-2.7.8.tar`    
@@ -54,10 +54,12 @@ Reference: <http://toomuchdata.com/2014/02/16/how-to-install-python-on-centos/>
  `wget https://bitbucket.org/pypa/setuptools/raw/bootstrap/ez_setup.py`    
  `python2.7 ez_setup.py`
  `wget https://raw.github.com/pypa/pip/master/contrib/get-pip.py`    
- `python2.7 get-pip.py`
+ `python2.7 get-pip.py`    
+ `pip2.7 install virtualenv`    
 
- git clone this project and put files 
- 
+ Put files under `django-blast`in your project path, such `path/to/i5k/`. Switch to `/path/to/i5k/virtualenv` and run:    
+`/usr/local/bin/virtualenv django1.7 --python=/usr/local/bin/python2.7`    
+ Activate virtualenv by `source django1.7/bin/activate`
 
 ### Install mod_wsgi module for Apache HTTP Server
 * Make sure Apache HTTP Server is installed, and then:
