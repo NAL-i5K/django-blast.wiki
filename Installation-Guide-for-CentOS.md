@@ -1,4 +1,5 @@
 (Tested in CentOS 6.5)
+In CentOS 6.5, Python2.7, Django1.7rc2 and mod_wsgi compiled by Python2.7+ needed by this project are not officially supported and have to be manually installed.
 
 * [Package Installation] (/hotdogee/django-blast/wiki/Installation-Guide-for-CentOS#package-installation)
 
@@ -14,33 +15,33 @@
 
 ***
 
-## Package Installation
+## Install and Run on Development Environment
 ### Install RabbitMQ Server
 Reference: <http://www.rabbitmq.com/download.html>
-* Install EPEL package:
-
+* Install EPEL package:    
  `rpm -Uvh  http://download.fedoraproject.org/pub/epel/6/i386/epel-release-6-8.noarch.rpm`
 
-* Install Erlang:
-
+* Install Erlang:    
  `yum install erlang`
 
-* Install RabbittMQ server:
-
+* Install RabbittMQ server:    
  `yum install rabbitmq-server`
-   
- or for the latest version,
-
- `rpm --import http://www.rabbitmq.com/rabbitmq-signing-key-public.asc`   
- `yum install http://www.rabbitmq.com/releases/rabbitmq-server/v3.3.4/rabbitmq-server-3.3.4-1.noarch.rpm`
-
-* To start the daemon by default when system boots, as an administrator run:
-
+  
+* To start the daemon by default when system boots, as an administrator run:    
  `chkconfig rabbitmq-server on`
 
-* To start/stop server:
-
+* To start/stop server:    
  `/sbin/service rabbitmq-server start/stop/restart/status..etc`
+
+### Install Python 2.7.8    
+Reference: <http://toomuchdata.com/2014/02/16/how-to-install-python-on-centos/>
+* Install necessary packages:    
+ `yum groupinstall "Development tools"`    
+ `yum install zlib-devel bzip2-devel openssl-devel ncurses-devel sqlite-devel readline-devel tk-devel gdbm-devel db4-devel libpcap-devel xz-devel`    
+* Add a share library path in /etc/ld.so.conf:    
+ `/usr/local/lib`
+
+
 
 ### Install mod_wsgi module for Apache HTTP Server
 * Make sure Apache HTTP Server is installed, and then:
@@ -115,3 +116,83 @@ Reference: <https://docs.djangoproject.com/en/1.6/howto/deployment/wsgi/modwsgi/
 * If errors of "permission denied" or "connection error" show in httpd log, check the following: 
  1. Make sure Apache can read/write/execute `/path/to/i5k` and `/path/to/i5k/media`
  2. Try to disable SELinux by setting `SELINUX=disabled` in `/etc/sysconfig/selinux`
+
+
+
+
+RabbitMQ
+Python 2.7.8
+http://toomuchdata.com/2014/02/16/how-to-install-python-on-centos/
+
+install python 2.7.8
+
+xxx yum -y update
+yum -y groupinstall "Development tools"
+yum -y install zlib-devel bzip2-devel openssl-devel ncurses-devel sqlite-devel readline-devel tk-devel gdbm-devel db4-devel libpcap-devel xz-devel
+
+/etc/ld.so.conf
+include ld.so.conf.d/*.conf
+/usr/local/lib
+ldconfig
+
+wget http://www.python.org/ftp/python/2.7.8/Python-2.7.8.tar.xz
+xz -d Python-2.7.8.tar.xz
+tar -xvf Python-2.7.8.tar
+cd Python-2.7.8
+./configure --prefix=/usr/local --enable-unicode=ucs4 --enable-shared LDFLAGS="-Wl,-rpath /usr/local/lib"
+make
+make altinstall
+
+xxx cd /usr/local/lib/python2.7/config/
+xxx ln -s ../../libpython2.7.so .
+xxx export LD_LIBRARY_PATH=/usr/local/lib
+xxx :/usr/local/bin/python2.7
+xxx
+
+PIP
+wget https://bitbucket.org/pypa/setuptools/raw/bootstrap/ez_setup.py
+python2.7 ez_setup.py
+
+wget https://raw.github.com/pypa/pip/master/contrib/get-pip.py
+python2.7 get-pip.py
+
+cd /usr/local/django-blast/Python2.7.8/bin
+pip2.7 install virtualenv
+
+clone and put to right dir
+
+VIRTUAL ENV
+mkdir /usr/local/django-blast/virtualenv
+cd /usr/local/django/virtualenv
+/usr/local/bin/virtualenv django1.7 --python=/usr/local/bin/python2.7
+xxx /usr/local/bin/virtualenv py2.7 --python=/usr/local/bin/python2.7
+source django1.7/bin/activate
+
+PIP PACKAGES
+pip2.7 install https://www.djangoproject.com/download/1.7c2/tarball/
+pip2.7 install -r requirements.txt
+
+celeryd blastdb-path
+settings.py USE_VIRTUALENV, VIRTURALENV_ROOT
+celeryd.sysconfig
+/etc/init.d/celeryd start
+python2.7 manage.py migrate
+(python2.7 manage.py createsuperuser)
+python2.7 manage.py runserver
+ 
+selinux=disabled
+APACHE
+yum install httpd-devel
+httpd stop
+wget https://github.com/GrahamDumpleton/mod_wsgi/archive/4.2.7.tar.gz
+tar -zxf 4.2.7.tar.gz 
+cd mod_wsgi-4.2.7/
+./configure --with-apxs=/usr/sbin/apxs --with-python=/usr/local/i5k/virturalenv/django1.7/bin/python2.7
+make
+make install-->/usr/lib64/httpd/modules/mod_wsgi.so
+i5k.conf, disable original LoadModule
+LoadModule wsgi_module /usr/lib64/httpd/modules/mod_wsgi.so
+
+
+xxx WSGIPythonHome /usr/local/django-blast/virtualenv/py2.7
+xxx export LD_RUN_PATH=/usr/lib64/httpd/modules
