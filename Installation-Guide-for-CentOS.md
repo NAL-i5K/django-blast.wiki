@@ -18,7 +18,7 @@ In CentOS 6.5, Python2.7, Django1.7rc2 and mod_wsgi compiled by Python2.7+ neede
 ## Install and Run on Development Environment
 ### Install RabbitMQ Server
 Reference: <http://www.rabbitmq.com/download.html>
-* Install EPEL package:    
+* Install EPEL package    
  `rpm -Uvh  http://download.fedoraproject.org/pub/epel/6/i386/epel-release-6-8.noarch.rpm`
 
 * Install Erlang:    
@@ -33,15 +33,31 @@ Reference: <http://www.rabbitmq.com/download.html>
 * To start/stop server:    
  `/sbin/service rabbitmq-server start/stop/restart/status..etc`
 
-### Install Python 2.7.8    
+### Install Python 2.7.8 and PIP Packages    
 Reference: <http://toomuchdata.com/2014/02/16/how-to-install-python-on-centos/>
 * Install necessary packages:    
  `yum groupinstall "Development tools"`    
  `yum install zlib-devel bzip2-devel openssl-devel ncurses-devel sqlite-devel readline-devel tk-devel gdbm-devel db4-devel libpcap-devel xz-devel`    
-* Add a share library path in /etc/ld.so.conf:    
- `/usr/local/lib`
 
+* Add `/usr/local/lib` in `/etc/ld.so.conf`, and run `ldconfig`
+ 
+* Install python 2.7.8 from source:
+ `wget http://www.python.org/ftp/python/2.7.8/Python-2.7.8.tar.xz`    
+ `xz -d Python-2.7.8.tar.xz`    
+ `tar -xvf Python-2.7.8.tar`    
+ `cd Python-2.7.8`    
+ `./configure --prefix=/usr/local --enable-unicode=ucs4 --enable-shared LDFLAGS="-Wl,-rpath /usr/local/lib"`    
+ `make`    
+ `make altinstall`    
 
+* Install pip and put other pip packages in a separated virtualenv:        
+ `wget https://bitbucket.org/pypa/setuptools/raw/bootstrap/ez_setup.py`    
+ `python2.7 ez_setup.py`
+ `wget https://raw.github.com/pypa/pip/master/contrib/get-pip.py`    
+ `python2.7 get-pip.py`
+
+ git clone this project and put files 
+ 
 
 ### Install mod_wsgi module for Apache HTTP Server
 * Make sure Apache HTTP Server is installed, and then:
