@@ -53,7 +53,7 @@ Reference: <http://toomuchdata.com/2014/02/16/how-to-install-python-on-centos/>
 
 * Install pip       
  `wget https://bitbucket.org/pypa/setuptools/raw/bootstrap/ez_setup.py`    
- `python2.7 ez_setup.py`
+ `python2.7 ez_setup.py`    
  `wget https://raw.github.com/pypa/pip/master/contrib/get-pip.py`    
  `python2.7 get-pip.py`    
  `pip2.7 install virtualenv`    
