@@ -112,7 +112,7 @@ Reference: <https://docs.djangoproject.com/en/1.6/howto/deployment/wsgi/modwsgi/
 * In `/path/to/i5k/i5k.conf`, replace `/path/to/` with your real path storing the files. Then    
  `cp /path/to/i5k.conf /etc/httpd/conf.d/` 
 
-* Start httpd service, and see if <http://localhost/blast/> works. 
+* Before Starting httpd service, collect all static files to `static/` by running `python2.7 manage.py collectstatic`. Then start httpd service, and see if <http://localhost/blast/> works. 
 
 * If errors of "permission denied" or "connection error" show in httpd log, check the following: 
  1. Make sure Apache can read/write/execute `/path/to/i5k` and `/path/to/i5k/media`
