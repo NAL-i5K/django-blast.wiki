@@ -7,7 +7,7 @@ This project needs Python2.7, Django1.7rc2 and mod_wsgi compiled by Python2.7+, 
  * [Install RabbitMQ Server] (/hotdogee/django-blast/wiki/Installation-Guide-for-CentOS#install-rabbitmq-server)
  * [Install Python 2.7.8 and PIP Packages] (/hotdogee/django-blast/wiki/Installation-Guide-for-CentOS#install-python-278-and-pip-packages)
  * [Enable the Dequeuing Process] (/hotdogee/django-blast/wiki/Installation-Guide-for-CentOS#enable-the-dequeuing-process)
- * [Run on Develop Environment] (/hotdogee/django-blast/wiki/Installation-Guide-for-CentOS#run-on-develop-environment)
+ * [Run on Develop Environment] (/hotdogee/django-blast/wiki/Installation-Guide-for-CentOS#run-on-development-environment)
 
 * [Run on Apache HTTP Server] (/hotdogee/django-blast/wiki/Installation-Guide-for-CentOS#run-on-apache-http-server)
 
