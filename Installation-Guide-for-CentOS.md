@@ -45,7 +45,7 @@ Reference: <http://toomuchdata.com/2014/02/16/how-to-install-python-on-centos/>
 * Install python 2.7.8 from source:        
  `wget http://www.python.org/ftp/python/2.7.8/Python-2.7.8.tar.xz`    
  `xz -d Python-2.7.8.tar.xz`    
- `tar -xvf Python-2.7.8.tar`    
+ `tar -xf Python-2.7.8.tar`    
  `cd Python-2.7.8`    
  `./configure --prefix=/usr/local --enable-unicode=ucs4 --enable-shared LDFLAGS="-Wl,-rpath /usr/local/lib"`    
  `make`    
