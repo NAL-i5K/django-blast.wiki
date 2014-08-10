@@ -2,16 +2,16 @@
 
 This project needs Python2.7, Django1.7rc2 and mod_wsgi compiled by Python2.7+, and in CentOS 6.5 they have to be manually installed.
 
-* [Package Installation] (/hotdogee/django-blast/wiki/Installation-Guide-for-CentOS#package-installation)
+* [Install and Run on Development Environment] (/hotdogee/django-blast/wiki/Installation-Guide-for-CentOS#install-and-run-on-development-environment)
 
  * [Install RabbitMQ Server] (/hotdogee/django-blast/wiki/Installation-Guide-for-CentOS#install-rabbitmq-server)
- * [Install mod_wsgi module for Apache HTTP Server] (/hotdogee/django-blast/wiki/Installation-Guide-for-CentOS#install-mod_wsgi-module-for-apache-http-server)
- * [Install python packages] (/hotdogee/django-blast/wiki/Installation-Guide-for-CentOS#install-python-packages)
-
-* [Application Deployment] (/hotdogee/django-blast/wiki/Installation-Guide-for-CentOS#application-deployment)
-
- * [Copy Files and Run] (/hotdogee/django-blast/wiki/Installation-Guide-for-CentOS#copy-files-and-run)
+ * [Install Python 2.7.8 and PIP Packages] (/hotdogee/django-blast/wiki/Installation-Guide-for-CentOS#install-python-278-and-pip-packages)
  * [Enable the Dequeuing Process] (/hotdogee/django-blast/wiki/Installation-Guide-for-CentOS#enable-the-dequeuing-process)
+ * [Run on Develop Environment] (/hotdogee/django-blast/wiki/Installation-Guide-for-CentOS#run-on-develop-environment)
+
+* [Run on Apache HTTP Server] (/hotdogee/django-blast/wiki/Installation-Guide-for-CentOS#run-on-apache-http-server)
+
+ * [Install mod_wsgi] (/hotdogee/django-blast/wiki/Installation-Guide-for-CentOS#install-mod_wsgi)
  * [Apache Configuration] (/hotdogee/django-blast/wiki/Installation-Guide-for-CentOS#apache-configuration)
 
 ***
@@ -67,7 +67,6 @@ Reference: <http://toomuchdata.com/2014/02/16/how-to-install-python-on-centos/>
 
 ### Enable the Dequeuing Process
  Reference: <http://docs.celeryproject.org/en/latest/tutorials/daemonizing.html>
-
 * Set environment variable and project path in Celery daemon files
  In `/path/to/i5k/celeryd`, modify `export BLASTDB="/path/to/blastdb/"` with your BLAST DB file path.  
  In `/path/to/i5k/celeryd.sysconfig`, modify `CELERYD_CHDIR="/path/to/i5k"` with correct project path, and `CELERYD_MULTI="/usr/local/i5k/virtualenv/py2.7/bin/celery multi"` with your virtualenv bin path. Then    
@@ -84,7 +83,7 @@ Reference: <http://toomuchdata.com/2014/02/16/how-to-install-python-on-centos/>
 
 * The BLAST query results will be stored in `/path/to/i5k/media/[task_id]/`
 
-### Run on Develop Environment     
+### Run on Development Environment     
 * In /path/to/i5k/i5k/Settings.py:    
  Set `USE_VIRTUALENV = True` and `VIRTUALENV_ROOT = 'virtualenv/django1.7'`        
 
@@ -94,7 +93,7 @@ Reference: <http://toomuchdata.com/2014/02/16/how-to-install-python-on-centos/>
 
 
 ## Run on Apache HTTP Server    
-### Install mod_wsgi manually
+### Install mod_wsgi
 Reference: <https://code.google.com/p/modwsgi/wiki/QuickInstallationGuide>
 * Make sure Apache HTTP Server in installed, and if the built-in mod_wsgi module exists, remove it (`yum remove mod_wsgi`) first 
 
