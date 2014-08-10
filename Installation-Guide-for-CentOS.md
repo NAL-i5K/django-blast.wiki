@@ -67,7 +67,7 @@ Reference: <http://toomuchdata.com/2014/02/16/how-to-install-python-on-centos/>
 
 ### Enable the Dequeuing Process
  Reference: <http://docs.celeryproject.org/en/latest/tutorials/daemonizing.html>
-* Set environment variable and project path in Celery daemon files    
+* Set project path in Celery daemon config    
  In `/path/to/i5k/celeryd.sysconfig`, modify `CELERYD_CHDIR="/path/to/i5k"` with correct project path, and `CELERYD_MULTI="/usr/local/i5k/virtualenv/py2.7/bin/celery multi"` with your virtualenv bin path. Then    
  `cp /path/to/i5k/celeryd /etc/init.d/`  
  `cp /path/to/i5k/celeryd.sysconfig /etc/sysconfig/celeryd`
