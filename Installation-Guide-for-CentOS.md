@@ -84,7 +84,7 @@ Reference: <http://toomuchdata.com/2014/02/16/how-to-install-python-on-centos/>
 * The BLAST query results will be stored in `/path/to/i5k/media/[task_id]/`
 
 ### Run on Development Environment     
-* In /path/to/i5k/i5k/Settings.py:    
+* In `/path/to/i5k/i5k/settings.py`:    
  Set `USE_VIRTUALENV = True` and `VIRTUALENV_ROOT = 'virtualenv/django1.7'`        
 
 * Initialize database by `python2.7 manage.py migrate`, and make sure the permission of `/path/to/i5k/db.sqlite3` is 666
@@ -111,6 +111,8 @@ Reference: <https://code.google.com/p/modwsgi/wiki/QuickInstallationGuide>
 Reference: <https://docs.djangoproject.com/en/1.6/howto/deployment/wsgi/modwsgi/>
 * In `/path/to/i5k/i5k.conf`, replace `/path/to/` with your real path storing the files. Then    
  `cp /path/to/i5k.conf /etc/httpd/conf.d/` 
+
+* In `/path/to/i5k/i5k/settings.py`, set `USE_PROD_SETTINGS = True`, and configure your `settings_prod.py`
 
 * Before Starting httpd service, collect all static files to `static/` by running `python2.7 manage.py collectstatic`. Then start httpd service, and see if <http://localhost/blast/> works. 
 
