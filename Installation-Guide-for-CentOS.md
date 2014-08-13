@@ -9,10 +9,12 @@ This project needs Python2.7, Django1.7rc2 and mod_wsgi compiled by Python2.7+, 
  * [Enable the Dequeuing Process] (/hotdogee/django-blast/wiki/Installation-Guide-for-CentOS#enable-the-dequeuing-process)
  * [Run on Develop Environment] (/hotdogee/django-blast/wiki/Installation-Guide-for-CentOS#run-on-development-environment)
 
-* [Run on Apache HTTP Server] (/hotdogee/django-blast/wiki/Installation-Guide-for-CentOS#run-on-apache-http-server)
+* [Run on Apache HTTP Server] (/hotdogee/django-blast/wiki/Installation-Guide-for-CentOS#run-on-apache-http-server)    
 
  * [Install mod_wsgi] (/hotdogee/django-blast/wiki/Installation-Guide-for-CentOS#install-mod_wsgi)
  * [Apache Configuration] (/hotdogee/django-blast/wiki/Installation-Guide-for-CentOS#apache-configuration)
+
+* [Using PostgreSQL as Database Backend] (/hotdogee/django-blast/wiki/Installation-Guide-for-CentOS#using-postgresql-as-the-database-backend)
 
 ***
 
@@ -88,7 +90,13 @@ Reference: <http://toomuchdata.com/2014/02/16/how-to-install-python-on-centos/>
 
 * Initialize database by `python2.7 manage.py migrate`, and make sure the permission of `/path/to/i5k/db.sqlite3` is 666
 
-* Run `python2.7 manage.py runserver`, and see if <http://localhost:8000> works   
+* Run:    
+ `python2.7 manage.py migrate`    
+ `python2.7 manage.py loaddata organism.json`    
+ `python2.7 manage.py loaddata sequencetype.json`    
+ `python2.7 manage.py loaddata blastdb.json`    
+ `python2.7 manage.py loaddata jbrowsesetting.json`    
+ `python2.7 manage.py runserver`, and see if <http://localhost:8000> works   
 
 
 ## Run on Apache HTTP Server    
@@ -118,3 +126,15 @@ Reference: <https://docs.djangoproject.com/en/1.6/howto/deployment/wsgi/modwsgi/
 * If errors of "permission denied" or "connection error" show in httpd log, check the following: 
  1. Make sure Apache can read/write/execute `/path/to/i5k` and `/path/to/i5k/media`
  2. Try to disable SELinux by setting `SELINUX=disabled` in `/etc/sysconfig/selinux
+
+### Using PostgreSQL as Database Backend
+* Reference: <https://docs.djangoproject.com/en/1.7/ref/settings/#std:setting-DATABASES>
+* Create the user and database for this application. For example:    
+ `create user django;`    
+ `create database django;`    
+ `grant all on database django to django;`    
+
+* Allowing connection from the database user by setting your `/var/lib/pgsql/9.3/data/pg_hba.conf`    
+* Install pip package `psycopg2`. Path of `pg_config` binary may need to be exported. For example, `export PATH=/usr/pgsql-9.3/bin:"$PATH"`
+            
+     
