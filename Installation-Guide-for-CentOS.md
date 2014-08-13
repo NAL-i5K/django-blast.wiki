@@ -128,13 +128,16 @@ Reference: <https://docs.djangoproject.com/en/1.6/howto/deployment/wsgi/modwsgi/
  2. Try to disable SELinux by setting `SELINUX=disabled` in `/etc/sysconfig/selinux
 
 ### Using PostgreSQL as Database Backend
-* Reference: <https://docs.djangoproject.com/en/1.7/ref/settings/#std:setting-DATABASES>
 * Create the user and database for this application. For example:    
  `create user django;`    
  `create database django;`    
  `grant all on database django to django;`    
 
 * Allowing connection from the database user by setting your `/var/lib/pgsql/9.3/data/pg_hba.conf`    
-* Install pip package `psycopg2`. Path of `pg_config` binary may need to be exported. For example, `export PATH=/usr/pgsql-9.3/bin:"$PATH"`
-            
+
+* Install pip package `psycopg2`. Path of `pg_config` binary may need to be exported. For example, `export PATH=/usr/pgsql-9.3/bin:"$PATH"`    
+
+* `setting.py`: <https://docs.djangoproject.com/en/1.7/ref/settings/#std:setting-DATABASES>    
+
+* Do the `python manage.py migrate`, `python manage.py loaddata` stuff    
      
