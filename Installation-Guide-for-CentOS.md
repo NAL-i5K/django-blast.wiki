@@ -62,8 +62,8 @@ Reference: <http://toomuchdata.com/2014/02/16/how-to-install-python-on-centos/>
 
 * Install pip packages in a separated virtualenv:       
  Here we install pip packages in a virtual environment. Put files under `django-blast`in your project path, such as `path/to/i5k/`. Switch to `/path/to/i5k/virtualenv` and run:    
- `/usr/local/bin/virtualenv django1.7 --python=/usr/local/bin/python2.7`    
- Now we just create a virtual environment called django1.7. Activate it by `source django1.7/bin/activate`, and then install necessary pip packages by:    
+ `/usr/local/bin/virtualenv py2.7 --python=/usr/local/bin/python2.7`    
+ Now we just create a virtual environment called py2.7. Activate it by `source py2.7/bin/activate`, and then install necessary pip packages by:    
  `pip2.7 install https://www.djangoproject.com/download/1.7c2/tarball/`    
  `pip2.7 install -r /path/to/i5k/requirements.txt`
 
@@ -86,7 +86,7 @@ Reference: <http://toomuchdata.com/2014/02/16/how-to-install-python-on-centos/>
 
 ### Run on Development Environment     
 * In `/path/to/i5k/i5k/settings.py`:    
- Set `USE_VIRTUALENV = True` and `VIRTUALENV_ROOT = 'virtualenv/django1.7'`        
+ Set `USE_VIRTUALENV = True` and `VIRTUALENV_ROOT = 'virtualenv/py2.7'`        
 
 * Initialize database by `python2.7 manage.py migrate`, and make sure the permission of `/path/to/i5k/db.sqlite3` is 666
 
