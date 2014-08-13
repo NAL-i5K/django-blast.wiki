@@ -139,5 +139,5 @@ Reference: <https://docs.djangoproject.com/en/1.6/howto/deployment/wsgi/modwsgi/
 
 * `setting.py`: <https://docs.djangoproject.com/en/1.7/ref/settings/#std:setting-DATABASES>    
 
-* Do the `python manage.py migrate`, `python manage.py loaddata` stuff    
+* Don't forget the `python manage.py migrate`, `python manage.py loaddata` stuff    
      
