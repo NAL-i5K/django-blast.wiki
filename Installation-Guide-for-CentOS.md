@@ -14,7 +14,7 @@ This project needs Python2.7, Django1.7rc2 and mod_wsgi compiled by Python2.7+, 
  * [Install mod_wsgi] (/hotdogee/django-blast/wiki/Installation-Guide-for-CentOS#install-mod_wsgi)
  * [Apache Configuration] (/hotdogee/django-blast/wiki/Installation-Guide-for-CentOS#apache-configuration)
 
-* [Using PostgreSQL as Database Backend] (/hotdogee/django-blast/wiki/Installation-Guide-for-CentOS#using-postgresql-as-the-database-backend)
+* [Using PostgreSQL as Database Backend] (/hotdogee/django-blast/wiki/Installation-Guide-for-CentOS#using-postgresql-as-database-backend)
 
 ***
 
