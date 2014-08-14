@@ -6,8 +6,9 @@ This project needs Python2.7, Django1.7rc2 and mod_wsgi compiled by Python2.7+, 
 
  * [Install RabbitMQ Server] (/hotdogee/django-blast/wiki/Installation-Guide-for-CentOS#install-rabbitmq-server)
  * [Install Python 2.7.8 and PIP Packages] (/hotdogee/django-blast/wiki/Installation-Guide-for-CentOS#install-python-278-and-pip-packages)
- * [Enable the Dequeuing Process] (/hotdogee/django-blast/wiki/Installation-Guide-for-CentOS#enable-the-dequeuing-process)
- * [Run on Develop Environment] (/hotdogee/django-blast/wiki/Installation-Guide-for-CentOS#run-on-development-environment)
+  * [Run on Develop Environment] (/hotdogee/django-blast/wiki/Installation-Guide-for-CentOS#run-on-development-environment)    
+  * [Enable the Dequeuing Process] (/hotdogee/django-blast/wiki/Installation-Guide-for-CentOS#enable-the-dequeuing-process)
+
 
 * [Run on Apache HTTP Server] (/hotdogee/django-blast/wiki/Installation-Guide-for-CentOS#run-on-apache-http-server)    
 
@@ -67,6 +68,21 @@ Reference: <http://toomuchdata.com/2014/02/16/how-to-install-python-on-centos/>
  `pip2.7 install https://www.djangoproject.com/download/1.7c2/tarball/`    
  `pip2.7 install -r /path/to/i5k/requirements.txt`
 
+### Run on Development Environment     
+* In `/path/to/i5k/i5k/settings.py`:    
+ Set `USE_VIRTUALENV = True` and `VIRTUALENV_ROOT = 'virtualenv/py2.7'`        
+
+* Initialize database by `python2.7 manage.py migrate`, and make sure the permission of `/path/to/i5k/db.sqlite3` is 666
+
+* Run:    
+ `python2.7 manage.py migrate`    
+ `python2.7 manage.py loaddata organism.json`    
+ `python2.7 manage.py loaddata sequencetype.json`    
+ `python2.7 manage.py loaddata blastdb.json`    
+ `python2.7 manage.py loaddata jbrowsesetting.json`    
+ `python2.7 manage.py runserver`, and see if <http://localhost:8000> shows   
+ **(P.S. You still need to enable the dequeuing process to get full functionality of this site)**
+
 ### Enable the Dequeuing Process
  Reference: <http://docs.celeryproject.org/en/latest/tutorials/daemonizing.html>
 * Set project path in Celery daemon config    
@@ -82,22 +98,7 @@ Reference: <http://toomuchdata.com/2014/02/16/how-to-install-python-on-centos/>
 * To clear expired query results periodically, in `/path/to/i5k/clear_files.sh`, modify `find /path/to/i5k/media/` with correct project path. and run: 
  `cp /path/to/i5k/clear_files.sh /etc/cron.daily/`
 
-* The BLAST query results will be stored in `/path/to/i5k/media/[task_id]/`
-
-### Run on Development Environment     
-* In `/path/to/i5k/i5k/settings.py`:    
- Set `USE_VIRTUALENV = True` and `VIRTUALENV_ROOT = 'virtualenv/py2.7'`        
-
-* Initialize database by `python2.7 manage.py migrate`, and make sure the permission of `/path/to/i5k/db.sqlite3` is 666
-
-* Run:    
- `python2.7 manage.py migrate`    
- `python2.7 manage.py loaddata organism.json`    
- `python2.7 manage.py loaddata sequencetype.json`    
- `python2.7 manage.py loaddata blastdb.json`    
- `python2.7 manage.py loaddata jbrowsesetting.json`    
- `python2.7 manage.py runserver`, and see if <http://localhost:8000> works   
-
+* The BLAST query results will be stored in `/path/to/i5k/media/[task_id]/`    
 
 ## Run on Apache HTTP Server    
 ### Install mod_wsgi
