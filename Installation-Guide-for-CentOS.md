@@ -94,21 +94,21 @@ and see if <http://localhost:8000> shows
 ### Enable the Dequeuing Process
  Reference: <http://docs.celeryproject.org/en/latest/tutorials/daemonizing.html>
 * Set project path in Celery daemon config    
- In `/path/to/i5k/celeryd.sysconfig`, modify `CELERYD_CHDIR="/path/to/i5k"` with correct project path, and `CELERYD_MULTI="/usr/local/i5k/virtualenv/py2.7/bin/celery multi"` with your virtualenv bin path. Then    
+ In `/path/to/i5k/celeryd.sysconfig` and `/path/to/i5k/celerybeat.sysconfig`, modify `CELERYD_CHDIR`, `CELERYD_MULTI`, `CELERYBEAT_CHDIR` and `CELERY_BIN` with your project path. Then    
 ```
 cp /path/to/i5k/celeryd /etc/init.d/
+cp /path/to/i5k/celerybeat /etc/init.d/
 cp /path/to/i5k/celeryd.sysconfig /etc/sysconfig/celeryd
+cp /path/to/i5k/celerybeat.sysconfig /etc/sysconfig/celerybeat
 ```
 
 * Run the dequeuing process by: 
  `/etc/init.d/celeryd start`    
+ `/etc/init.d/celerybeat start`    
  (usage: /etc/init.d/celeryd {start|stop|restart|status})    
- **To start the dequeuing process when system boots, you may want to add celeryd in chkconfig by `chkconfig --add celeryd`**
+ **To start the dequeuing process when system boots, you may want to add celeryd in chkconfig by `chkconfig --add celeryd (celerybeat)`**
 
-* To clear expired query results periodically, in `/path/to/i5k/clear_files.sh`, modify `find /path/to/i5k/media/` with correct project path. and run: 
- `cp /path/to/i5k/clear_files.sh /etc/cron.daily/`
-
-* The BLAST query results will be stored in `/path/to/i5k/media/blast/task/[task_id]/`    
+* Files of BLAST query results will be stored in `/path/to/i5k/media/blast/task/[task_id]/` and be automatically removed after 7 days.     
 
 ## Run on Apache HTTP Server    
 ### Install mod_wsgi
