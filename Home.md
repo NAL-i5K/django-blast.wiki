@@ -2,4 +2,4 @@
 
 ### [Installation Guide for CentOS] (https://github.com/hotdogee/django-blast/wiki/Installation-Guide-for-CentOS)
 
-### [User Guide] (https://github.com/hotdogee/django-blast/wiki/User-Guide)
+### [User Guide] (https://i5k.nal.usda.gov/news/blast-tutorial)
