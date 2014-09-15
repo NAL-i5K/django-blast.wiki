@@ -1,6 +1,6 @@
 (Tested in CentOS 6.5)    
 
-This project needs Python2.7, Django1.7rc3 and mod_wsgi compiled by Python2.7+, and in CentOS 6.5 they have to be manually installed.
+This project needs Python2.7, Django1.7 and mod_wsgi compiled by Python2.7+, and in CentOS 6.5 they have to be manually installed.
 
 * [Install and Run on Development Environment] (/hotdogee/django-blast/wiki/Installation-Guide-for-CentOS#install-and-run-on-development-environment)
 
@@ -70,7 +70,6 @@ pip2.7 install virtualenv
  `/usr/local/bin/virtualenv py2.7 --python=/usr/local/bin/python2.7`    
  Now we just create a virtual environment called py2.7. Activate it by `source py2.7/bin/activate`, and then install necessary pip packages by:    
 ```
-pip2.7 install https://www.djangoproject.com/download/1.7c3/tarball/
 pip2.7 install -r /path/to/i5k/requirements.txt
 ```
 
