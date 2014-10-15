@@ -44,8 +44,6 @@ Reference: <http://toomuchdata.com/2014/02/16/how-to-install-python-on-centos/>
 yum groupinstall "Development tools"
 yum install zlib-devel bzip2-devel openssl-devel ncurses-devel sqlite-devel readline-devel tk-devel gdbm-devel db4-devel libpcap-devel xz-devel
 ```
-* Add `/usr/local/lib` in `/etc/ld.so.conf`, and run `ldconfig`
- 
 * Install python 2.7.8 from source:        
 ```
 wget http://www.python.org/ftp/python/2.7.8/Python-2.7.8.tar.xz
