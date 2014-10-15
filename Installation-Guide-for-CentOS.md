@@ -50,8 +50,7 @@ wget http://www.python.org/ftp/python/2.7.8/Python-2.7.8.tar.xz
 tar xf Python-2.7.8.tar.xz
 cd Python-2.7.8    
 ./configure --prefix=/usr/local --enable-unicode=ucs4 --enable-shared LDFLAGS="-Wl,-rpath /usr/local/lib" 
-make
-make altinstall
+make && make altinstall
 ```
 * Install pip       
 ```
