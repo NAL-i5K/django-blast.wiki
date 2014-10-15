@@ -52,6 +52,8 @@ cd Python-2.7.8
 ./configure --prefix=/usr/local --enable-unicode=ucs4 --enable-shared LDFLAGS="-Wl,-rpath /usr/local/lib" 
 make && make altinstall
 ```
+`python2.7` should now be installed at `/usr/local/bin`, make sure `/usr/local/bin` is in your `$PATH`
+
 * Install pip       
 ```
 wget https://bitbucket.org/pypa/setuptools/raw/bootstrap/ez_setup.py
