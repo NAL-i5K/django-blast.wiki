@@ -16,7 +16,7 @@ Tested on 64-bit Windows 7, 8, 8.1.
      * Click all programs -> PostgreSQL 9.3 -> SQL Shell (psql)
      * Log in, accept the default values by pressing `enter`, and give it the password for `postgres` which was set during installation.
      * After logging in, you should see the command prompt `postgres=#`. Run the following three commands:
- ```
+       ```
 create user django; 
 create database django-blast;
 grant all on database django-blast to django;
@@ -39,6 +39,6 @@ grant all on database django-blast to django;
    * Unzip `mod_wsgi.so` to `C:\Apache24\modules`
 9. Configure the Apache web server
    * Add a line to the end of the file C:\Apache24\conf\httpd.conf:
-```
+     ```
 Include conf/extra/httpd-django.conf
 ```
