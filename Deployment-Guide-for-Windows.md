@@ -16,7 +16,7 @@ Tested on 64-bit Windows 7, 8, 8.1.
      * Click all programs -> PostgreSQL 9.3 -> SQL Shell (psql)
      * Log in, accept the default values by pressing `enter`, and give it the password for `postgres` which was set during installation.
      * After logging in, you should see the command prompt `postgres=#`. Run the following three commands:
-      ```
+     ```
 create user django; 
 create database django-blast;
 grant all on database django-blast to django;
