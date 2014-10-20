@@ -4,11 +4,14 @@ Tested on 64-bit Windows 7, 8, 8.1.
 1. Make sure you have administrator rights on the machine.
 2. Install Git
    * Download: http://git-scm.com/downloads
-3. Download django-blast to a location of your choice, we will use D:\ as an example in the following steps.
-   * Right click on D:\, click on Git bash.
+3. Download django-blast to a location of your choice, we will use `D:\` as an example in the following steps.
+   * Right click on `D:\`, click on Git bash.
    * Run `git clone https://github.com/hotdogee/django-blast.git`
 4. Install Python 2.7.8 64-bit (Does not work with Python 3.x)
    * Download: https://www.python.org/ftp/python/2.7.8/python-2.7.8.amd64.msi
+   * The default installation location is `C:\Python27`, if you did not use the default, modify the following steps accordingly.
+   * If you installed python to `C:\Python27` and `C:\Python27\Scripts` are in your PATH
+   * 
 5. Install PostgreSQL server 9.3.5.1 64-bit
    * Download: http://www.postgresql.org/download/windows/
    * During installation you will needs to set a password for the `postgres` superuser, and a connection port (default: 5432) which will be needed in later steps.
