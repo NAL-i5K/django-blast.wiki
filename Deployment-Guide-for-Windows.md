@@ -37,4 +37,6 @@ grant all on database django-blast to django;
 8. Install mod_wsgi 3.5
    * Download the correct version (mod_wsgi‑3.5.ap24.win‑amd64‑py2.7.zip): http://www.lfd.uci.edu/~gohlke/pythonlibs/#mod_wsgi
    * Unzip `mod_wsgi.so` to `C:\Apache24\modules`
-9. 
+9. Configure the Apache web server
+   * Add a line to the end of the file C:\Apache24\conf\httpd.conf:
+```Include conf/extra/httpd-django.conf```
