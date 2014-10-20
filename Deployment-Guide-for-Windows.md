@@ -7,9 +7,9 @@ Tested on 64-bit Windows 7, 8, 8.1.
 3. Download django-blast to a location of your choice, we will use D:\ as an example in the following steps.
    * Right click on D:\, click on Git bash.
    * Run `git clone https://github.com/hotdogee/django-blast.git`
-4. Install Python 2.7.8 (Will not work with Python 3.x)
-   * Download: https://www.python.org/downloads/
-5. Install PostgreSQL server
+4. Install Python 2.7.8 64-bit (Does not work with Python 3.x)
+   * Download: https://www.python.org/ftp/python/2.7.8/python-2.7.8.amd64.msi
+5. Install PostgreSQL server 9.3.5.1 64-bit
    * Download: http://www.postgresql.org/download/windows/
    * During installation you will needs to set a password for the `postgres` superuser, and a connection port (default: 5432) which will be needed in later steps.
    * Create a user and a database for django-blast, as an example, we will create a user `django`, a database `django-blast`, and grant all privileges on `django-blast` to `django` using the command line tool `psql`.
@@ -21,11 +21,11 @@ create user django;
 create database django-blast;
 grant all on database django-blast to django;
 ```
-5. Install Erlang/OTP
+5. Install Erlang/OTP 17.3 64-bit
    * Download: http://www.erlang.org/download.html
-6. Install RabbitMQ server
+6. Install RabbitMQ server 3.3.5
    * Download: http://www.rabbitmq.com/download.html
-7. Install Apache 2.4
+7. Install Apache 2.4 64-bit
    * Download the VS10 binaries: https://www.apachelounge.com/download/win64/
      * Current mod_wsgi binaries are linked against the VS10 binaries.
    * Unzip the Apache24 folder to C:\Apache24 (that is the ServerRoot in the config).
@@ -34,7 +34,7 @@ grant all on database django-blast to django;
      * Run `C:\Apache24\bin\httpd.exe -k install`
    * Use ApacheMonitor to start/stop/restart the http server:
      * `C:\Apache24\bin\ApacheMonitor.exe`
-8. Install mod_wsgi
-   * Download the correct version (example: mod_wsgi‑3.5.ap24.win‑amd64‑py2.7.zip): http://www.lfd.uci.edu/~gohlke/pythonlibs/#mod_wsgi
+8. Install mod_wsgi 3.5
+   * Download the correct version (mod_wsgi‑3.5.ap24.win‑amd64‑py2.7.zip): http://www.lfd.uci.edu/~gohlke/pythonlibs/#mod_wsgi
    * Unzip `mod_wsgi.so` to `C:\Apache24\modules`
 9. 
