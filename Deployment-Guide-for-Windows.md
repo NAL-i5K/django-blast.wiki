@@ -39,6 +39,6 @@ grant all on database django-blast to django;
    * Unzip `mod_wsgi.so` to `C:\Apache24\modules`
 9. Configure the Apache web server
    * Add a line to the end of the file C:\Apache24\conf\httpd.conf:
-    ```
+   ```
 Include conf/extra/httpd-django.conf
 ```
