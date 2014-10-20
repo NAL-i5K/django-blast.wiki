@@ -1,4 +1,5 @@
-Tested on Windows 7, 8, 8.1
+Tested on 64-bit Windows 7, 8, 8.1.
+32-bit not recommended.
 
 1. Make sure you have administrator rights on the machine.
 2. Install Git
@@ -10,7 +11,7 @@ Tested on Windows 7, 8, 8.1
    * Download: https://www.python.org/downloads/
 5. Install PostgreSQL server
    * Download: http://www.postgresql.org/download/windows/
-   * During installation you will needs to set a password for the `postgres` superuser.
+   * During installation you will needs to set a password for the `postgres` superuser, and a connection port (default: 5432) which will be needed in later steps.
    * Create a user and a database for django-blast, as an example, we will create a user `django`, a database `django-blast`, and grant all privileges on `django-blast` to `django` using the command line tool `psql`.
      * Click all programs -> PostgreSQL 9.3 -> SQL Shell (psql)
      * Log in, accept the default values by pressing `enter`, and give it the password for `postgres` which was set during installation.
@@ -24,3 +25,16 @@ grant all on database django-blast to django;
    * Download: http://www.erlang.org/download.html
 6. Install RabbitMQ server
    * Download: http://www.rabbitmq.com/download.html
+7. Install Apache 2.4
+   * Download the VS10 binaries: https://www.apachelounge.com/download/win64/
+     * Current mod_wsgi binaries are linked against the VS10 binaries.
+   * Unzip the Apache24 folder to C:\Apache24 (that is the ServerRoot in the config).
+     * When you unzip to an other location, change ServerRoot in the httpd.conf, and change in httpd.conf the Documenroot, Directories, ScriptAlias, also when you use the extra folder config file(s) change to your location there.
+   * Install as a service:
+     * Run `C:\Apache24\bin\httpd.exe -k install`
+   * Use ApacheMonitor to start/stop/restart the http server:
+     * `C:\Apache24\bin\ApacheMonitor.exe`
+8. Install mod_wsgi
+   * Download the correct version (example: mod_wsgi‑3.5.ap24.win‑amd64‑py2.7.zip): http://www.lfd.uci.edu/~gohlke/pythonlibs/#mod_wsgi
+   * Unzip `mod_wsgi.so` to `C:\Apache24\modules`
+9. 
