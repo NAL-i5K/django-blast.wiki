@@ -12,14 +12,14 @@ Tested on 64-bit Windows 7, 8, 8.1.
 5. Install PostgreSQL server 9.3.5.1 64-bit
    * Download: http://www.postgresql.org/download/windows/
    * During installation you will needs to set a password for the `postgres` superuser, and a connection port (default: 5432) which will be needed in later steps.
-   * Create a user and a database for django-blast, as an example, we will create a user `django`, a database `django-blast`, and grant all privileges on `django-blast` to `django` using the command line tool `psql`.
+   * Create a user and a database for django-blast, as an example, we will create a user `django`, a database `django_blast`, and grant all privileges on `django_blast` to `django` using the command line tool `psql`.
      * Click all programs -> PostgreSQL 9.3 -> SQL Shell (psql)
      * Log in, accept the default values by pressing `enter`, and give it the password for `postgres` which was set during installation.
-     * After logging in, you should see the command prompt `postgres=#`. Run the following three commands:
+     * After logging in, you should see the command prompt `postgres=#`. Run the following three commands, and change 'myPassword' to something else:
      ```
-create user django; 
-create database django-blast;
-grant all on database django-blast to django;
+CREATE USER django WITH PASSWORD 'myPassword'; 
+CREATE DATABASE django_blast;
+GRANT ALL PRIVILEGES ON DATABASE django_blast TO django;
 ```
 5. Install Erlang/OTP 17.3 64-bit
    * Download: http://www.erlang.org/download.html
@@ -38,7 +38,16 @@ grant all on database django-blast to django;
    * Download the correct version (mod_wsgi‑3.5.ap24.win‑amd64‑py2.7.zip): http://www.lfd.uci.edu/~gohlke/pythonlibs/#mod_wsgi
    * Unzip `mod_wsgi.so` to `C:\Apache24\modules`
 9. Configure the Apache web server
-   * Add a line to the end of the file C:\Apache24\conf\httpd.conf:
+   * Add a line to the end of the file `C:\Apache24\conf\httpd.conf`:
    ```
 Include conf/extra/httpd-django.conf
 ```
+   * Create a file `C:\Apache24\conf\extra\httpd-django.conf` using this example. Adjust the paths, review carefully, and tweak to your preferences and needs!
+   * Restart Apache using ApacheMonitor
+10. Configure django-blast settings.py
+   * Assuming you downloaded to `D:\`
+   * Create a file `D:\django-blast\i5k\secret_key` and put some random characters in it, example: `n(bd1f1c%e8=_xad02x5qtfn%wg2pi492e$8_erx+d)!tpeoim`
+   * Modify the file `D:\django-blast\i5k\settings.py`
+     * Change `USE_PROD_SETTINGS = True`
+   * Modify the file `D:\django-blast\i5k\settings_prod.py`
+     * Change `ALLOWED_HOSTS` and `DATABASES`: https://docs.djangoproject.com/en/1.7/ref/settings/
