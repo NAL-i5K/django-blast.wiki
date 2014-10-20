@@ -1,4 +1,4 @@
-(Tested in CentOS 6.5)    
+(Tested on CentOS 6.5)    
 
 This project needs Python2.7, Django1.7 and mod_wsgi compiled by Python2.7+, and in CentOS 6.5 they have to be manually installed.
 
