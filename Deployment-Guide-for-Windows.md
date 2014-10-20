@@ -44,7 +44,7 @@ Include conf/extra/httpd-django.conf
 ```
    * Create a file `C:\Apache24\conf\extra\httpd-django.conf` using this example. Adjust the paths, review carefully, and tweak to your preferences and needs!
    * Restart Apache using ApacheMonitor
-10. Configure django-blast settings.py
+10. Configure django-blast
    * Assuming you downloaded to `D:\`
    * Create a file `D:\django-blast\i5k\secret_key` and put some random characters in it, example: `n(bd1f1c%e8=_xad02x5qtfn%wg2pi492e$8_erx+d)!tpeoim`
    * Modify the file `D:\django-blast\i5k\settings.py`
