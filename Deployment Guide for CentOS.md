@@ -143,7 +143,7 @@ Reference: <https://docs.djangoproject.com/en/1.6/howto/deployment/wsgi/modwsgi/
 ```
 create user django; 
 create database django;
-grant all on database django to django;`
+grant all on database django to django;
 ```
 
 * Allowing connection from the database user by setting your `/var/lib/pgsql/9.3/data/pg_hba.conf`    
