@@ -28,7 +28,7 @@ Reference: <http://www.rabbitmq.com/download.html>
 * Install Erlang:    
  `yum install erlang`
 
-* Install RabbittMQ server:    
+* Install RabbitMQ server:    
  `yum install rabbitmq-server`
   
 * To start the daemon by default when system boots, as an administrator run:    
