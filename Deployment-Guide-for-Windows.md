@@ -14,7 +14,8 @@ Tested on Windows 7, 8, 8.1
    * Create a user and a database for django-blast, as an example, we will create a user `django`, a database `django-blast`, and grant all privileges on `django-blast` to `django` using the command line tool `psql`.
      * Click all programs -> PostgreSQL 9.3 -> SQL Shell (psql)
      * Log in, accept the default values by pressing `enter`, and give it the password for `postgres` which was set during installation.
-     * After logging in, you should see the command prompt `postgres=#`. Run the following three commands: ```
+     * After logging in, you should see the command prompt `postgres=#`. Run the following three commands:
+ ```
 create user django; 
 create database django-blast;
 grant all on database django-blast to django;
