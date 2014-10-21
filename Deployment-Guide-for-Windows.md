@@ -15,7 +15,8 @@ Tested on 64-bit Windows 7, 8, 8.1.
      * Run `C:\Python27\python get-pip.py`
      * `pip.exe` should now be in `C:\Python27\Scripts`
    * Make sure `C:\Python27` and `C:\Python27\Scripts` are in your PATH. There is a script included with python that automatically does this: `C:\Python27\Tools\Scripts\win_add2path.py`
-   * 
+   * Install `virtualenv`, learn more: http://docs.python-guide.org/en/latest/dev/virtualenvs/
+     * `pip install virtualenv`
 5. Install PostgreSQL server 9.3.5.1 64-bit
    * Download: http://www.postgresql.org/download/windows/
    * During installation you will needs to set a password for the `postgres` superuser, and a connection port (default: 5432) which will be needed in later steps.
