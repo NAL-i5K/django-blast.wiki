@@ -18,6 +18,18 @@ Tested on 64-bit Windows 7, 8, 8.1.
    * Install `virtualenv`
      * `pip install virtualenv`
      * Learn more: http://docs.python-guide.org/en/latest/dev/virtualenvs/
+   * Create a python 2.7 virtual environment under `D:\django-blast\virtualenv`
+     * Note: if your path to `virtualenv` has spaces in it, you’ll need to `pip install win32api`
+   ```
+D:
+cd D:\django-blast\virtualenv
+virtualenv py2.7 --python=C:\Python27\python.exe
+```
+   * Install django-blast requirements.txt in the virtualenv
+   ```
+D:\django-blast\virtualenv\py2.7\Scripts\activate
+pip install -r D:\django-blast\requirements.txt
+```
 5. Install PostgreSQL server 9.3.5.1 64-bit
    * Download: http://www.postgresql.org/download/windows/
    * During installation you will needs to set a password for the `postgres` superuser, and a connection port (default: 5432) which will be needed in later steps.
