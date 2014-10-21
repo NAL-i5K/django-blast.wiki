@@ -14,7 +14,7 @@ Tested on 64-bit Windows 7, 8, 8.1.
      * Download get-pip.py: https://bootstrap.pypa.io/get-pip.py
      * Run `C:\Python27\python get-pip.py`
      * `pip.exe` should now be in `C:\Python27\Scripts`
-   * Make sure `C:\Python27` and `C:\Python27\Scripts` are in your PATH. There is a script included python that automatically does this: `C:\Python27\Tools\Scripts\win_add2path.py`
+   * Make sure `C:\Python27` and `C:\Python27\Scripts` are in your PATH. There is a script included with python that automatically does this: `C:\Python27\Tools\Scripts\win_add2path.py`
    * 
 5. Install PostgreSQL server 9.3.5.1 64-bit
    * Download: http://www.postgresql.org/download/windows/
