@@ -1,5 +1,6 @@
 ### django-blast is NCBI-BLAST web service with python backend and HTML5 frontend.
 
-### [Installation Guide for CentOS] (https://github.com/hotdogee/django-blast/wiki/Installation-Guide-for-CentOS)
+### [Deployment Guide for CentOS] (https://github.com/hotdogee/django-blast/wiki/Deployment-Guide-for-CentOS)
+### [Deployment Guide for Windows] (https://github.com/hotdogee/django-blast/wiki/Deployment-Guide-for-Windows)
 
 ### [User Guide] (https://i5k.nal.usda.gov/news/blast-tutorial)
