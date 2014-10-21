@@ -44,7 +44,12 @@ GRANT ALL PRIVILEGES ON DATABASE django_blast TO django;
 ```
    * Install psycopg2, the PostgreSQL database adapter for python
      * Download the correct version (psycopg2‑2.5.4.win‑amd64‑py2.7.exe) from: http://www.lfd.uci.edu/~gohlke/pythonlibs/#psycopg
-     * Note: installation using pip requires a correctly configured C compiler, since this is a C extension module. Installing the compiled binary is much simpler.
+     * Install psycopg2 in the virtualenv
+   ```
+D:\django-blast\virtualenv\py2.7\Scripts\activate
+easy_install psycopg2‑2.5.4.win‑amd64‑py2.7.exe
+```
+     * Note: `pip install psycopg2` requires a correctly configured C compiler, since psycopg2 is a C extension module. Installing the compiled binary is much simpler.
 5. Install Erlang/OTP 17.3 64-bit
    * Download: http://www.erlang.org/download.html
 6. Install RabbitMQ server 3.3.5
