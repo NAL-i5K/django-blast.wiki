@@ -5,8 +5,7 @@ Tested on 64-bit Windows 7, 8, 8.1.
 2. Install Git
    * Download: http://git-scm.com/downloads
 3. Download django-blast to a location of your choice, we will use `D:\` as an example in the following steps.
-   * Right click on `D:\`, click on Git bash.
-   * Run `git clone https://github.com/hotdogee/django-blast.git`
+   * Right click on `D:\`, click on Git bash, run `git clone https://github.com/hotdogee/django-blast.git`, this creates a new directory `D:\django-blast\`
 4. Install Python 2.7.8 64-bit (Does not work with Python 3.x)
    * Download: https://www.python.org/ftp/python/2.7.8/python-2.7.8.amd64.msi
    * The default installation location is `C:\Python27`, if you did not use the default, modify the following steps accordingly.
