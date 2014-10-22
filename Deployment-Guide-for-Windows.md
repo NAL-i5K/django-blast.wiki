@@ -54,7 +54,30 @@ easy_install psycopg2‑2.5.4.win‑amd64‑py2.7.exe
    * Download: http://www.erlang.org/download.html
 6. Install RabbitMQ server 3.3.5
    * Download: http://www.rabbitmq.com/download.html
-7. Install Apache 2.4 64-bit
+7. Configure django-blast
+   * Assuming you downloaded to `D:\`
+   * Create a file `D:\django-blast\i5k\secret_key` and put some random characters in it, example: `n(bd1f1c%e8=_xad02x5qtfn%wg2pi492e$8_erx+d)!tpeoim`
+   * Modify the file `D:\django-blast\i5k\settings.py`
+     * Change `USE_PROD_SETTINGS = True`
+   * Modify the file `D:\django-blast\i5k\settings_prod.py`
+     * Change `ALLOWED_HOSTS` and `DATABASES`: https://docs.djangoproject.com/en/1.7/ref/settings/
+   * Initialize the database and collect static files:
+   ```
+D:\django-blast\virtualenv\py2.7\Scripts\activate
+python D:\django-blast\manage.py migrate
+python D:\django-blast\manage.py collectstatic
+```
+   * Create a superuser account, we will use this account to log in to the website later
+   ```
+python D:\django-blast\manage.py createsuperuser
+```
+8. Test using django's built in web server
+   * make sure we got everything working so far
+   ```
+python D:\django-blast\manage.py runserver
+```
+   * Check if `http://127.0.0.1:8000` is working, CTRL-BREAK to quit.
+9. Install Apache 2.4 64-bit
    * Download the VS10 binaries: https://www.apachelounge.com/download/win64/
      * Current mod_wsgi binaries are linked against the VS10 binaries.
    * Unzip the Apache24 folder to C:\Apache24 (that is the ServerRoot in the config).
@@ -63,10 +86,10 @@ easy_install psycopg2‑2.5.4.win‑amd64‑py2.7.exe
      * Run `C:\Apache24\bin\httpd.exe -k install`
    * Use ApacheMonitor to start/stop/restart the http server:
      * `C:\Apache24\bin\ApacheMonitor.exe`
-8. Install mod_wsgi 3.5
+10. Install mod_wsgi 3.5
    * Download the correct version (mod_wsgi‑3.5.ap24.win‑amd64‑py2.7.zip) from: http://www.lfd.uci.edu/~gohlke/pythonlibs/#mod_wsgi
    * Unzip `mod_wsgi.so` to `C:\Apache24\modules`
-9. Configure the Apache web server
+11. Configure the Apache web server
    * Add a line to the end of the file `C:\Apache24\conf\httpd.conf`:
    ```
 Include conf/extra/httpd-django.conf
@@ -128,16 +151,3 @@ Require all granted
 </IfModule>
 ```
    * Restart Apache using ApacheMonitor
-10. Configure django-blast
-   * Assuming you downloaded to `D:\`
-   * Create a file `D:\django-blast\i5k\secret_key` and put some random characters in it, example: `n(bd1f1c%e8=_xad02x5qtfn%wg2pi492e$8_erx+d)!tpeoim`
-   * Modify the file `D:\django-blast\i5k\settings.py`
-     * Change `USE_PROD_SETTINGS = True`
-   * Modify the file `D:\django-blast\i5k\settings_prod.py`
-     * Change `ALLOWED_HOSTS` and `DATABASES`: https://docs.djangoproject.com/en/1.7/ref/settings/
-   * Initialize the database and collect static files:
-   ```
-D:\django-blast\virtualenv\py2.7\Scripts\activate
-python D:\django-blast\manage.py migrate
-python D:\django-blast\manage.py collectstatic
-```
