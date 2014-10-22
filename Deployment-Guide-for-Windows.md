@@ -130,7 +130,6 @@ NameVirtualHost *:80
     </IfModule>
     </IfModule>
 </VirtualHost>
-
 ```
    * Restart Apache using ApacheMonitor
 10. Configure django-blast
