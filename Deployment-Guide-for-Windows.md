@@ -71,7 +71,67 @@ easy_install psycopg2‑2.5.4.win‑amd64‑py2.7.exe
    ```
 Include conf/extra/httpd-django.conf
 ```
-   * Create a file `C:\Apache24\conf\extra\httpd-django.conf` using this example. Adjust the paths, review carefully, and tweak to your preferences and needs!
+   * Create a new text file `C:\Apache24\conf\extra\httpd-django.conf`. An example configuration is given below, adjust the paths, review carefully, and tweak to your preferences and needs!
+     * mod_wsgi configuration docs: https://code.google.com/p/modwsgi/wiki/ConfigurationDirectives
+     * Apache 2.4 docs: http://httpd.apache.org/docs/2.4/en/
+   ```
+LoadModule deflate_module modules/mod_deflate.so
+LoadModule headers_module modules/mod_headers.so
+LoadModule wsgi_module modules/mod_wsgi.so
+
+# Listen for virtual host requests on all IP addresses
+NameVirtualHost *:80
+
+<VirtualHost *:80>
+    WSGIDaemonProcess django-blast processes=2 python-path=D:/django-blast;D:/django-blast/virtualenv/py2.7/Lib/site-packages
+    WSGIProcessGroup django-blast
+    WSGIScriptAlias / D:/django-blast/i5k/wsgi.py process-group=ntu
+    Alias /static/ D:/django-blast/static/
+    Alias /media/ D:/django-blast/media/
+	<Directory D:/django-blast/static>
+	Require all granted
+	</Directory>
+	<Directory D:/django-blast/media>
+	Require all granted
+	</Directory>
+	<Directory D:/django-blast/i5k>
+	<Files wsgi.py>
+	Require all granted
+	</Files>
+	</Directory>
+    <Directory D:/django-blast/media/>
+        SetEnvIf Request_URI "^.*/([^/]*)$" FILENAME=$1
+        Header set "Content-disposition" "attachment; filename=%{FILENAME}e"
+        UnsetEnv FILENAME
+    </Directory>
+    
+    # mod_deflate configuration
+    <IfModule mod_deflate.c>
+    # Restrict compression to these MIME types
+    AddOutputFilterByType DEFLATE text/plain
+    AddOutputFilterByType DEFLATE text/html
+    AddOutputFilterByType DEFLATE application/xhtml+xml
+    AddOutputFilterByType DEFLATE text/xml
+    AddOutputFilterByType DEFLATE application/xml
+    AddOutputFilterByType DEFLATE application/x-javascript
+    AddOutputFilterByType DEFLATE text/javascript
+    AddOutputFilterByType DEFLATE text/css
+    # Level of compression (Highest 9 - Lowest 1)
+    DeflateCompressionLevel 9
+    # Netscape 4.x has some problems.
+    BrowserMatch ^Mozilla/4 gzip-only-text/html
+    # Netscape 4.06-4.08 have some more problems
+    BrowserMatch ^Mozilla/4\.0[678] no-gzip
+    # MSIE masquerades as Netscape, but it is fine
+    BrowserMatch \bMSI[E] !no-gzip !gzip-only-text/html
+    <IfModule mod_headers.c>
+    # Make sure proxies don't deliver the wrong content
+    Header append Vary User-Agent env=!dont-vary
+    </IfModule>
+    </IfModule>
+</VirtualHost>
+
+```
    * Restart Apache using ApacheMonitor
 10. Configure django-blast
    * Assuming you downloaded to `D:\`
