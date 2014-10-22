@@ -135,8 +135,9 @@ Require all granted
      * Change `USE_PROD_SETTINGS = True`
    * Modify the file `D:\django-blast\i5k\settings_prod.py`
      * Change `ALLOWED_HOSTS` and `DATABASES`: https://docs.djangoproject.com/en/1.7/ref/settings/
-   * Initialize the database:
+   * Initialize the database and collect static files:
    ```
 D:\django-blast\virtualenv\py2.7\Scripts\activate
 python D:\django-blast\manage.py migrate
+python D:\django-blast\manage.py collectstatic
 ```
