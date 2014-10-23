@@ -50,20 +50,20 @@ D:\django-blast\virtualenv\py2.7\Scripts\activate
 easy_install psycopg2‑2.5.4.win‑amd64‑py2.7.exe
 ```
      * Note: `pip install psycopg2` requires a correctly configured C compiler, since psycopg2 is a C extension module. Installing the compiled binary is much simpler.
-5. Install Erlang/OTP 17.3 64-bit
+6. Install Erlang/OTP 17.3 64-bit
    * This is required for RabbitMQ server
    * Download: http://www.erlang.org/download.html
-6. Install RabbitMQ server 3.3.5
+7. Install RabbitMQ server 3.3.5
    * Download: http://www.rabbitmq.com/download.html
    * Start the RabbitMQ service after installation
      * http://technet.microsoft.com/en-us/library/cc736564(v=ws.10).aspx
-7. Start a celery worker
+8. Start a celery worker
    * celery workers pulls tasks from RabbitMQ and runs them
    * You can start a worker manually every time the server reboots using: `celery -A i5k worker --loglevel=info`
    * Or you can schedule it to start automatically when Windows starts using the built in Task Scheduler
      * http://windows.microsoft.com/en-us/windows/schedule-task
      * http://www.calazan.com/windows-tip-run-applications-in-the-background-using-task-scheduler/
-7. Configure django-blast
+9. Configure django-blast
    * Assuming you downloaded to `D:\`
    * Create a file `D:\django-blast\i5k\secret_key` and put some random characters in it, example: `n(bd1f1c%e8=_xad02x5qtfn%wg2pi492e$8_erx+d)!tpeoim`
    * Modify the file `D:\django-blast\i5k\settings.py`
@@ -80,13 +80,13 @@ python D:\django-blast\manage.py collectstatic
    ```
 python D:\django-blast\manage.py createsuperuser
 ```
-8. Test using django's built in web server
+10. Test using django's built in web server
    * make sure we got everything working so far
    ```
 python D:\django-blast\manage.py runserver
 ```
    * Check if the page `http://127.0.0.1:8000` loads, CTRL-BREAK to quit.
-9. Install Apache 2.4 64-bit
+11. Install Apache 2.4 64-bit
    * Download the VS10 binaries: https://www.apachelounge.com/download/win64/
      * Current mod_wsgi binaries are linked against the VS10 binaries.
    * Unzip the Apache24 folder to C:\Apache24 (that is the ServerRoot in the config).
@@ -95,10 +95,10 @@ python D:\django-blast\manage.py runserver
      * Run `C:\Apache24\bin\httpd.exe -k install`
    * Use ApacheMonitor to start/stop/restart the http server:
      * `C:\Apache24\bin\ApacheMonitor.exe`
-10. Install mod_wsgi 3.5
+12. Install mod_wsgi 3.5
    * Download the correct version (mod_wsgi‑3.5.ap24.win‑amd64‑py2.7.zip) from: http://www.lfd.uci.edu/~gohlke/pythonlibs/#mod_wsgi
    * Unzip `mod_wsgi.so` to `C:\Apache24\modules`
-11. Configure the Apache web server
+13. Configure the Apache web server
    * Add a line to the end of the file `C:\Apache24\conf\httpd.conf`:
    ```
 Include conf/extra/httpd-django.conf
