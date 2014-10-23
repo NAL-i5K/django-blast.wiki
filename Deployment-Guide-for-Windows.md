@@ -34,7 +34,7 @@ pip install -r D:\django-blast\requirements.txt
    * Download: http://www.postgresql.org/download/windows/
    * During installation you will needs to set a password for the `postgres` superuser, and a connection port (default: 5432) which will be needed in later steps.
    * Create a user and a database for django-blast, as an example, we will create a user `django`, a database `django_blast`, and grant all privileges on `django_blast` to `django` using the command line tool `psql`.
-     * Click all programs -> PostgreSQL 9.3 -> SQL Shell (psql)
+     * Start Menu -> All programs -> PostgreSQL 9.3 -> SQL Shell (psql)
      * Log in, accept the default values by pressing `enter`, and give it the password for `postgres` which was set during installation.
      * After logging in, you should see the command prompt `postgres=#`. Run the following three commands, and change 'myPassword' to something else:
      ```
@@ -55,6 +55,8 @@ easy_install psycopg2‑2.5.4.win‑amd64‑py2.7.exe
    * Download: http://www.erlang.org/download.html
 6. Install RabbitMQ server 3.3.5
    * Download: http://www.rabbitmq.com/download.html
+   * Start the RabbitMQ service after installation
+     * http://technet.microsoft.com/en-us/library/cc736564(v=ws.10).aspx
 7. Start a celery worker
    * celery workers pulls tasks from RabbitMQ and runs them
    * You can start a worker manually every time the server reboots using: `celery -A i5k worker --loglevel=info`
