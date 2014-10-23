@@ -59,8 +59,8 @@ easy_install psycopg2‑2.5.4.win‑amd64‑py2.7.exe
      * http://technet.microsoft.com/en-us/library/cc736564(v=ws.10).aspx
 8. Start a celery worker
    * celery workers pulls tasks from RabbitMQ and runs them
-   * You can start a worker manually every time the server reboots using: `celery -A i5k worker --loglevel=info`
-   * Or you can schedule it to start automatically when Windows starts using the built in Task Scheduler
+   * You can start a worker manually using: `celery -A i5k worker --loglevel=info`
+   * Once you confirm the worker is running, you can schedule it to start automatically when Windows starts using the built in Task Scheduler so you don't have to manually start it every time the server reboots
      * http://windows.microsoft.com/en-us/windows/schedule-task
      * http://www.calazan.com/windows-tip-run-applications-in-the-background-using-task-scheduler/
 9. Configure django-blast
