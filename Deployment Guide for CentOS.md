@@ -89,7 +89,8 @@ cp /path/to/i5k/celerybeat.sysconfig /etc/sysconfig/celerybeat
  `/etc/init.d/celerybeat start`    
  (usage: /etc/init.d/celeryd {start|stop|restart|status})    
  **To start the dequeuing process when system boots, you may want to add celeryd in chkconfig by `chkconfig --add celeryd (celerybeat)`**
-* Files of BLAST query results will be stored in `/path/to/i5k/media/blast/task/[task_id]/` and be automatically removed after 7 days.     
+* Files of BLAST query results will be stored in `/path/to/i5k/media/blast/task/[task_id]/` and be automatically removed after 7 days.
+
 ## Run on Apache HTTP Server    
 
 ### Install mod_wsgi
