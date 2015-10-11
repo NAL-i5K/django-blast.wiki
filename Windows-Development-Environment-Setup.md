@@ -42,14 +42,15 @@ virtualenv py2.7 --python=C:\Python27\python.exe
    * Install django-blast requirements.txt in the virtualenv
      * `psycopg2` will fail to compile in Windows, comment or remove it in the `requirements.txt` file. We'll manually install the compiled binary package later.
    ```
-D:\django-blast\virtualenv\py2.7\Scripts\activate
-pip install -r D:\django-blast\requirements.txt
+cd D:\django-blast
+virtualenv\py2.7\Scripts\activate
+pip install -r requirements.txt
 ```
 1. Install psycopg2, the PostgreSQL database adapter for python
    * Download the correct version (psycopg2‑2.6.1‑cp27‑none‑win_amd64.whl) from: http://www.lfd.uci.edu/~gohlke/pythonlibs/#psycopg
    * Install psycopg2 in the virtualenv
    ```
-D:\django-blast\virtualenv\py2.7\Scripts\activate
+virtualenv\py2.7\Scripts\activate
 pip install psycopg2‑2.6.1‑cp27‑none‑win_amd64.whl
 ```
    * Note: `pip install psycopg2` requires a correctly configured C compiler, since psycopg2 is a C extension module. Installing the compiled binary is much simpler.
@@ -75,18 +76,19 @@ pip install psycopg2‑2.6.1‑cp27‑none‑win_amd64.whl
      * Change `ALLOWED_HOSTS` and `DATABASES`: https://docs.djangoproject.com/en/1.7/ref/settings/
    * Initialize the database and collect static files:
    ```
-D:\django-blast\virtualenv\py2.7\Scripts\activate
-python D:\django-blast\manage.py migrate
-python D:\django-blast\manage.py collectstatic
+virtualenv\py2.7\Scripts\activate
+python manage.py migrate
+python manage.py collectstatic
 ```
    * Create a superuser account, we will use this account to log in to the website later
    ```
-python D:\django-blast\manage.py createsuperuser
+python manage.py createsuperuser
 ```
 1. Test using django's built in web server
    * make sure we got everything working so far
    ```
-python D:\django-blast\manage.py runserver
+virtualenv\py2.7\Scripts\activate
+python manage.py runserver
 ```
    * Check if the page `http://127.0.0.1:8000/blast` loads, CTRL-BREAK to quit.
 1. Install Visual Studio Community 2015
