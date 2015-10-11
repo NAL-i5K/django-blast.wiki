@@ -20,14 +20,6 @@ GRANT ALL PRIVILEGES ON DATABASE django_blast TO django;
 \c django_blast
 CREATE EXTENSION IF NOT EXISTS hstore;
 ```
-   * Install psycopg2, the PostgreSQL database adapter for python
-     * Download the correct version (psycopg2‑2.6.1‑cp27‑none‑win_amd64.whl) from: http://www.lfd.uci.edu/~gohlke/pythonlibs/#psycopg
-     * Install psycopg2 in the virtualenv
-   ```
-D:\django-blast\virtualenv\py2.7\Scripts\activate
-easy_install psycopg2‑2.6.1‑cp27‑none‑win_amd64.whl
-```
-     * Note: `pip install psycopg2` requires a correctly configured C compiler, since psycopg2 is a C extension module. Installing the compiled binary is much simpler.
 1. Install Python 2.7.x 64-bit (Does not work with Python 3.x)
    * Download: https://www.python.org/ftp/python/2.7.10/python-2.7.10.amd64.msi
    * The default installation location is `C:\Python27`, if you do not use the default, modify all following steps accordingly.
@@ -51,6 +43,14 @@ virtualenv py2.7 --python=C:\Python27\python.exe
 D:\django-blast\virtualenv\py2.7\Scripts\activate
 pip install -r D:\django-blast\requirements.txt
 ```
+1. Install psycopg2, the PostgreSQL database adapter for python
+   * Download the correct version (psycopg2‑2.6.1‑cp27‑none‑win_amd64.whl) from: http://www.lfd.uci.edu/~gohlke/pythonlibs/#psycopg
+   * Install psycopg2 in the virtualenv
+   ```
+D:\django-blast\virtualenv\py2.7\Scripts\activate
+pip install psycopg2‑2.6.1‑cp27‑none‑win_amd64.whl
+```
+   * Note: `pip install psycopg2` requires a correctly configured C compiler, since psycopg2 is a C extension module. Installing the compiled binary is much simpler.
 1. Install Erlang/OTP 64-bit
    * This is required for RabbitMQ server
    * Download: http://www.erlang.org/download.html
@@ -86,78 +86,7 @@ python D:\django-blast\manage.py createsuperuser
    ```
 python D:\django-blast\manage.py runserver
 ```
-   * Check if the page `http://127.0.0.1:8000` loads, CTRL-BREAK to quit.
-1. Install Apache 2.4 64-bit
-   * Download the VS10 binaries: https://www.apachelounge.com/download/win64/
-     * Current mod_wsgi binaries are linked against the VS10 binaries.
-   * Unzip the Apache24 folder to C:\Apache24 (that is the ServerRoot in the config).
-     * When you unzip to an other location, change ServerRoot in the httpd.conf, and change in httpd.conf the Documenroot, Directories, ScriptAlias, also when you use the extra folder config file(s) change to your location there.
-   * Install as a service:
-     * Run `C:\Apache24\bin\httpd.exe -k install`
-   * Use ApacheMonitor to start/stop/restart the http server:
-     * `C:\Apache24\bin\ApacheMonitor.exe`
-1. Install mod_wsgi 3.5
-   * Download the correct version (mod_wsgi‑3.5.ap24.win‑amd64‑py2.7.zip) from: http://www.lfd.uci.edu/~gohlke/pythonlibs/#mod_wsgi
-   * Unzip `mod_wsgi.so` to `C:\Apache24\modules`
-1. Configure the Apache web server
-   * Add a line to the end of the file `C:\Apache24\conf\httpd.conf`:
-   ```
-Include conf/extra/httpd-django.conf
-```
-   * Create a new text file `C:\Apache24\conf\extra\httpd-django.conf`. An example configuration is given below, adjust the paths, review carefully, and tweak to your preferences and needs!
-     * mod_wsgi configuration docs: https://code.google.com/p/modwsgi/wiki/ConfigurationDirectives
-     * Apache 2.4 docs: http://httpd.apache.org/docs/2.4/en/
-   ```
-LoadModule filter_module modules/mod_filter.so
-LoadModule deflate_module modules/mod_deflate.so
-LoadModule headers_module modules/mod_headers.so
-LoadModule wsgi_module modules/mod_wsgi.so
-
-WSGIPythonPath G:/Django/django-blast;G:/Django/django-blast/virtualenv/py2.7/Lib/site-packages
-WSGIScriptAlias / G:/Django/django-blast/i5k/wsgi.py
-
-Alias /static/ G:/Django/django-blast/static/
-Alias /media/ G:/Django/django-blast/media/
-<Directory G:/Django/django-blast/static>
-Require all granted
-</Directory>
-<Directory G:/Django/django-blast/media>
-Require all granted
-</Directory>
-<Directory G:/Django/django-blast/i5k>
-<Files wsgi.py>
-Require all granted
-</Files>
-</Directory>
-<Directory G:/Django/django-blast/media/>
-	SetEnvIf Request_URI "^.*/([^/]*)$" FILENAME=$1
-	Header set "Content-disposition" "attachment; filename=%{FILENAME}e"
-	UnsetEnv FILENAME
-</Directory>
-
-# mod_deflate configuration
-<IfModule mod_deflate.c>
-	# Restrict compression to these MIME types
-	AddOutputFilterByType DEFLATE text/plain
-	AddOutputFilterByType DEFLATE text/html
-	AddOutputFilterByType DEFLATE application/xhtml+xml
-	AddOutputFilterByType DEFLATE text/xml
-	AddOutputFilterByType DEFLATE application/xml
-	AddOutputFilterByType DEFLATE application/x-javascript
-	AddOutputFilterByType DEFLATE text/javascript
-	AddOutputFilterByType DEFLATE text/css
-	# Level of compression (Highest 9 - Lowest 1)
-	DeflateCompressionLevel 9
-	# Netscape 4.x has some problems.
-	BrowserMatch ^Mozilla/4 gzip-only-text/html
-	# Netscape 4.06-4.08 have some more problems
-	BrowserMatch ^Mozilla/4\.0[678] no-gzip
-	# MSIE masquerades as Netscape, but it is fine
-	BrowserMatch \bMSI[E] !no-gzip !gzip-only-text/html
-	<IfModule mod_headers.c>
-	# Make sure proxies don't deliver the wrong content
-	Header append Vary User-Agent env=!dont-vary
-	</IfModule>
-</IfModule>
-```
-   * Restart Apache using ApacheMonitor
+   * Check if the page `http://127.0.0.1:8000/blast` loads, CTRL-BREAK to quit.
+1. Install Visual Studio Community 2015
+   * Download: https://www.visualstudio.com/products/visual-studio-community-vs
+   * Open the Visual Studio Solution file: i5k.sln
