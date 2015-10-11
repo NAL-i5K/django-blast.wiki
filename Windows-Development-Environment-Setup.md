@@ -23,14 +23,15 @@ CREATE EXTENSION IF NOT EXISTS hstore;
 1. Install Python 2.7.x 64-bit (Does not work with Python 3.x)
    * Download: https://www.python.org/ftp/python/2.7.10/python-2.7.10.amd64.msi
    * The default installation location is `C:\Python27`, if you do not use the default, modify all following steps accordingly.
-   * Install pip
+     * Choose to install "pip" and "Add python.exe to Path" during the Python Setup
+   * Install pip if you didn't install it during Python Setup
      * Download get-pip.py: https://bootstrap.pypa.io/get-pip.py
      * Run `C:\Python27\python get-pip.py`
      * `pip.exe` should now be in `C:\Python27\Scripts`
-   * Make sure `C:\Python27` and `C:\Python27\Scripts` are in your PATH. There is a script included with python that automatically does this: `C:\Python27\Tools\Scripts\win_add2path.py`
+   * Make sure `C:\Python27` and `C:\Python27\Scripts` are in your PATH. If you didn't choose "Add python.exe to Path" during Python Setup, you can run a script included with python that automatically does this: `C:\Python27\Tools\Scripts\win_add2path.py`
    * Install `virtualenv`
      * `pip install virtualenv`
-     * Learn more: http://docs.python-guide.org/en/latest/dev/virtualenvs/
+       * Learn more: http://docs.python-guide.org/en/latest/dev/virtualenvs/
    * Create a python 2.7 virtual environment under `D:\django-blast\virtualenv`
      * Note: if your path to `virtualenv` has spaces in it, you’ll need to `pip install win32api`
    ```
