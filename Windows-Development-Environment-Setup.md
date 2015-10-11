@@ -39,9 +39,8 @@ D:
 cd D:\django-blast\virtualenv
 virtualenv py2.7 --python=C:\Python27\python.exe
 ```
-   * Install Microsoft Visual C++ Compiler for Python 2.7, required during `pip install psycopg2`
-     * Download: http://www.microsoft.com/en-us/download/details.aspx?id=44266
    * Install django-blast requirements.txt in the virtualenv
+     * `psycopg2` will fail to compile in Windows, comment or remove it in the `requirements.txt` file. We'll manually install the compiled binary package later.
    ```
 D:\django-blast\virtualenv\py2.7\Scripts\activate
 pip install -r D:\django-blast\requirements.txt
