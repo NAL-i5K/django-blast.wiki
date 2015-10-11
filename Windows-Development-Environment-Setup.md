@@ -6,6 +6,26 @@ This page provides instructions on how to setup a Microsoft Visual Studio 2015 d
 1. Download django-blast to a location of your choice, we will use `D:\` as an example in the following steps.
    * Right click on `D:\`, click on Git bash
    * Run `git clone https://github.com/hotdogee/django-blast.git`, this creates a new directory `D:\django-blast\` and downloads the application into it.
+1. Install PostgreSQL server 9.4.x 64-bit
+   * Download: http://www.postgresql.org/download/windows/
+   * During installation you will needs to set a password for the `postgres` superuser, and a connection port (default: 5432) which will be needed in later steps.
+   * Create a user and a database for django-blast, as an example, we will create a user `django`, a database `django_blast`, and grant all privileges on `django_blast` to `django` using the command line tool `psql`.
+     * Start Menu -> All programs -> PostgreSQL 9.3 -> SQL Shell (psql)
+     * Log in, accept the default values by pressing `enter`, and give it the password for `postgres` which was set during installation.
+     * After logging in, you should see the command prompt `postgres=#`. Run the following three commands, and change 'myPassword' to something else:
+     ```
+CREATE USER django WITH PASSWORD 'myPassword'; 
+CREATE DATABASE django_blast;
+GRANT ALL PRIVILEGES ON DATABASE django_blast TO django;
+```
+   * Install psycopg2, the PostgreSQL database adapter for python
+     * Download the correct version (psycopg2‑2.5.4.win‑amd64‑py2.7.exe) from: http://www.lfd.uci.edu/~gohlke/pythonlibs/#psycopg
+     * Install psycopg2 in the virtualenv
+   ```
+D:\django-blast\virtualenv\py2.7\Scripts\activate
+easy_install psycopg2‑2.5.4.win‑amd64‑py2.7.exe
+```
+     * Note: `pip install psycopg2` requires a correctly configured C compiler, since psycopg2 is a C extension module. Installing the compiled binary is much simpler.
 1. Install Python 2.7.x 64-bit (Does not work with Python 3.x)
    * Download: https://www.python.org/downloads/
    * The default installation location is `C:\Python27`, if you do not use the default, modify all following steps accordingly.
@@ -29,26 +49,6 @@ virtualenv py2.7 --python=C:\Python27\python.exe
 D:\django-blast\virtualenv\py2.7\Scripts\activate
 pip install -r D:\django-blast\requirements.txt
 ```
-1. Install PostgreSQL server 9.3.5.1 64-bit
-   * Download: http://www.postgresql.org/download/windows/
-   * During installation you will needs to set a password for the `postgres` superuser, and a connection port (default: 5432) which will be needed in later steps.
-   * Create a user and a database for django-blast, as an example, we will create a user `django`, a database `django_blast`, and grant all privileges on `django_blast` to `django` using the command line tool `psql`.
-     * Start Menu -> All programs -> PostgreSQL 9.3 -> SQL Shell (psql)
-     * Log in, accept the default values by pressing `enter`, and give it the password for `postgres` which was set during installation.
-     * After logging in, you should see the command prompt `postgres=#`. Run the following three commands, and change 'myPassword' to something else:
-     ```
-CREATE USER django WITH PASSWORD 'myPassword'; 
-CREATE DATABASE django_blast;
-GRANT ALL PRIVILEGES ON DATABASE django_blast TO django;
-```
-   * Install psycopg2, the PostgreSQL database adapter for python
-     * Download the correct version (psycopg2‑2.5.4.win‑amd64‑py2.7.exe) from: http://www.lfd.uci.edu/~gohlke/pythonlibs/#psycopg
-     * Install psycopg2 in the virtualenv
-   ```
-D:\django-blast\virtualenv\py2.7\Scripts\activate
-easy_install psycopg2‑2.5.4.win‑amd64‑py2.7.exe
-```
-     * Note: `pip install psycopg2` requires a correctly configured C compiler, since psycopg2 is a C extension module. Installing the compiled binary is much simpler.
 1. Install Erlang/OTP 17.3 64-bit
    * This is required for RabbitMQ server
    * Download: http://www.erlang.org/download.html
