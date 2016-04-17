@@ -1,0 +1,1 @@
+Complete i5k-workplace installation and configuration instructions are available at: http://django-blast.readthedocs.org
