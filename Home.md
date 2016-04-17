@@ -6,3 +6,7 @@
 ### [Deployment Guide for Windows] (https://github.com/hotdogee/django-blast/wiki/Deployment-Guide-for-Windows)
 
 ### [User Guide] (https://i5k.nal.usda.gov/news/blast-tutorial)
+
+### i5k-workplaces
+
+### [Deployment Guide for CentOS] (http://django-blast.readthedocs.org/)
